@@ -2,7 +2,7 @@
 export const publication = {
   repository: 'BuenDia-Builders/stellar-inside-LaPlata',
   branch: 'main',
-  siteUrl: 'https://buendia-builders.github.io/stellar-inside/',
+  siteUrl: 'https://buendia-builders.github.io/stellar-inside-LaPlata/',
 };
 
 export function resolveHosting(config = publication, testBase = process.env.STELLAR_TEST_BASE) {
