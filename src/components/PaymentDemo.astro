@@ -1,0 +1,79 @@
+---
+import { payment } from '../lib/payment.js';
+import Icon from './Icon.astro';
+---
+<payment-demo class="payment" data-state="ready">
+  <div class="payment-caption"><span>Simulación local</span><span>Activo ficticio · {payment.asset}</span></div>
+  <div class="payment-flow" aria-label="Balances de la simulación">
+    <div class="account">
+      <span class="account-id">Cuenta A</span>
+      <output data-balance-a>{payment.initialA}</output>
+      <span class="asset">{payment.asset}</span>
+    </div>
+    <div class="transfer" aria-hidden="true">
+      <span>{payment.amount} {payment.asset}</span>
+      <svg viewBox="0 0 120 28" fill="none">
+        <path class="transfer-line" d="M2 14h114m-10-7 10 7-10 7" stroke="currentColor" stroke-width="1.7"/>
+        <circle class="transfer-dot" cx="6" cy="14" r="6" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="account">
+      <span class="account-id">Cuenta B</span>
+      <output data-balance-b>{payment.initialB}</output>
+      <span class="asset">{payment.asset}</span>
+    </div>
+  </div>
+  <div class="payment-controls" data-payment-controls hidden>
+    <fieldset>
+      <legend>Trustline de B</legend>
+      <label><input type="radio" name="trustline" value="false" checked /><span>Deshabilitada</span></label>
+      <label><input type="radio" name="trustline" value="true" /><span>Habilitada</span></label>
+    </fieldset>
+    <div class="payment-actions">
+      <button class="button button-ink" type="button" data-simulate>Simular pago <Icon name="right" size={17} /></button>
+      <button class="button button-quiet" type="button" data-reset>Reiniciar</button>
+    </div>
+  </div>
+  <p class="payment-status" role="status" data-result>¿Qué pasa si A envía 10 DEMO a B?</p>
+  <noscript><p class="payment-explanation">Sin la trustline, el pago se rechaza y A conserva 100 DEMO. Con la trustline habilitada, A queda con 90 DEMO y B recibe 10 DEMO.</p></noscript>
+</payment-demo>
+<script>
+  import { payment, simulatePayment } from '../lib/payment.js';
+
+  class PaymentDemo extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector('[data-payment-controls]');
+      const result = this.querySelector('[data-result]');
+      const balanceA = this.querySelector('[data-balance-a]');
+      const balanceB = this.querySelector('[data-balance-b]');
+      const simulate = this.querySelector('[data-simulate]');
+      const disabledTrustline = this.querySelector('input[value="false"]');
+
+      const resetBalances = () => {
+        this.dataset.state = 'ready';
+        balanceA.textContent = payment.initialA;
+        balanceB.textContent = payment.initialB;
+        result.textContent = '¿Qué pasa si A envía 10 DEMO a B?';
+      };
+
+      controls.hidden = false;
+      controls.addEventListener('change', resetBalances);
+      this.querySelector('[data-reset]').addEventListener('click', () => {
+        disabledTrustline.checked = true;
+        resetBalances();
+      });
+      simulate.addEventListener('click', () => {
+        const hasTrustline = this.querySelector('input:checked').value === 'true';
+        const outcome = simulatePayment(hasTrustline);
+        this.dataset.state = outcome.status;
+        balanceA.textContent = outcome.balanceA;
+        balanceB.textContent = outcome.balanceB;
+        result.textContent = hasTrustline
+          ? 'Pago simulado. A queda con 90 DEMO y B recibe 10 DEMO.'
+          : 'Pago rechazado. B necesita una trustline. Los balances siguen en 100 y 0 DEMO.';
+      });
+    }
+  }
+
+  customElements.define('payment-demo', PaymentDemo);
+</script>

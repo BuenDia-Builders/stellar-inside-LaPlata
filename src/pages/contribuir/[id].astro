@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { contributions } from '../../lib/contributions.js';
+
+export function getStaticPaths() {
+  return contributions.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { id, title, category, scene, Content } = Astro.props.entry;
+---
+<Base title={title} mode="contributions">
+  <section class="directory frame">
+    <p class="kicker"><a href="/contribuir/">Contribuir</a></p>
+    <p class="kicker"><span>{id}</span> {category}</p>
+    <h1>{title}</h1>
+    <p class="deck"><a href={`/leer/${scene}/`}>Abrir la escena relacionada</a></p>
+    <div class="editorial-body"><Content/></div>
+  </section>
+</Base>

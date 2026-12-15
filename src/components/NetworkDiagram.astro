@@ -1,0 +1,47 @@
+---
+const terms = [
+  { name: 'Stellar', detail: 'La red blockchain pública y abierta que comparten las aplicaciones.' },
+  { name: 'XLM', detail: 'El activo nativo de la red. Se utiliza para pagar comisiones de red.' },
+  { name: 'SDF', detail: 'Stellar Development Foundation, una organización que apoya el desarrollo del ecosistema.' },
+];
+---
+<figure class="network" data-network>
+  <svg viewBox="0 0 620 400" role="img" aria-labelledby="network-title network-desc">
+    <title id="network-title">Tres aplicaciones conectadas a un registro compartido</title>
+    <desc id="network-desc">Aplicaciones de cobros, desembolsos y activos consultan e interactúan con el mismo ledger de Stellar.</desc>
+    <defs>
+      <pattern id="network-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M20 0H0v20" stroke="#486b5b" fill="none" stroke-width=".5"/>
+      </pattern>
+      <marker id="network-arrow" markerWidth="8" markerHeight="8" viewBox="0 0 8 8" refX="6" refY="4" orient="auto">
+        <path d="m1 1 5 3-5 3" fill="none" stroke="#dcfa76" stroke-width="1"/>
+      </marker>
+    </defs>
+    <rect width="620" height="400" fill="url(#network-grid)"/>
+    <text x="24" y="38" class="svg-note network-note">APLICACIONES INDEPENDIENTES</text>
+    <g class="network-node">
+      <rect x="32" y="65" width="158" height="62"/>
+      <rect x="231" y="65" width="158" height="62"/>
+      <rect x="430" y="65" width="158" height="62"/>
+      <text x="111" y="104">Cobros</text>
+      <text x="310" y="104">Desembolsos</text>
+      <text x="509" y="104">Activos</text>
+    </g>
+    <g class="network-paths" fill="none" stroke="#dcfa76" stroke-width="2" marker-end="url(#network-arrow)">
+      <path d="M111 128v57h109v44"/>
+      <path d="M310 128v101"/>
+      <path d="M509 128v57H400v44"/>
+    </g>
+    <path d="M131 304v34h358v-34" fill="#285444" stroke="#a4ba9f"/>
+    <path d="M111 287v34h398v-34" fill="#3b6550" stroke="#b3c8a5"/>
+    <rect class="network-ledger" x="93" y="234" width="434" height="66" fill="#dcfa76" rx="2"/>
+    <text x="310" y="275" text-anchor="middle" class="ledger-text">Registro compartido</text>
+    <text x="310" y="366" text-anchor="middle" class="svg-note network-note">LEDGER DE STELLAR</text>
+  </svg>
+  <figcaption class="network-terms">
+    {terms.map(({ name, detail }, index) => <details name="terminos-stellar" open={index === 0}>
+      <summary>{name}</summary>
+      <p>{detail}</p>
+    </details>)}
+  </figcaption>
+</figure>

@@ -1,0 +1,10 @@
+---
+import Reading from '../../components/Reading.astro';
+import { scenes } from '../../lib/story.js';
+
+export function getStaticPaths() {
+  return scenes.map((scene) => ({ params: { slug: scene.slug }, props: { scene } }));
+}
+const { scene } = Astro.props;
+---
+<Reading {scene} />

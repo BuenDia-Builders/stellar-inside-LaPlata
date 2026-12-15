@@ -1,0 +1,31 @@
+---
+import Wordmark from '../components/Wordmark.astro';
+import '../styles/site.css';
+
+const { title, mode = 'reading' } = Astro.props;
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Una introducción a Stellar para builders, desde La Plata." />
+    <title>{title ? `${title} · Stellar Inside` : 'Stellar Inside'}</title>
+  </head>
+  <body data-mode={mode}>
+    <a class="skip" href="#contenido">Ir al contenido</a>
+    <header class="masthead frame">
+      <Wordmark />
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="/" aria-current={mode === 'reading' ? 'location' : undefined}>Lectura</a>
+        <a href="/oportunidades/" aria-current={mode === 'opportunities' ? 'page' : undefined}>Oportunidades</a>
+        <a href="/contribuir/" aria-current={mode === 'contributions' ? 'page' : undefined}>Contribuir</a>
+      </nav>
+      <slot name="action" />
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

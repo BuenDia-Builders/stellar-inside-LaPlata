@@ -1,0 +1,59 @@
+---
+import CityPlan from './CityPlan.astro';
+import NetworkDiagram from './NetworkDiagram.astro';
+import PaymentDemo from './PaymentDemo.astro';
+import EditorialSteps from './EditorialSteps.astro';
+import { readPath } from '../lib/story.js';
+
+const { scene, mode = 'reading' } = Astro.props;
+const stage = mode === 'presentation';
+---
+<article id={stage ? scene.slug : undefined} class:list={['scene', `scene-${scene.slug}`]} aria-labelledby={`title-${scene.id}`} data-scene={stage ? scene.slug : undefined} data-read-path={stage ? readPath(scene) : undefined}>
+  {scene.id === '01' ? (
+    <div class="scene-grid opening-grid">
+      <div class="scene-copy intro">
+        <p class="kicker"><span>01</span> La Plata · 19 dic 2026</p>
+        <h1 id="title-01" tabindex="-1">La Plata<br/> juega de<br/><em>local.</em></h1>
+        <p class="deck intro-deck">Lo que podemos construir desde acá no tiene por qué quedarse acá.</p>
+        <p class="byline">Buen Día Builders <span></span> Elisa y Karu</p>
+      </div>
+      <CityPlan />
+    </div>
+  ) : scene.id === '04' ? (
+    <div class="scene-grid network-scene">
+      <div class="scene-copy">
+        <p class="kicker"><span>04</span> La red</p>
+        <h1 id="title-04" tabindex="-1">Stellar, una <em>infraestructura</em> abierta.</h1>
+        <p class="deck">Una red pública para mover valor. Distintas aplicaciones pueden interactuar con el mismo registro.</p>
+      </div>
+      <NetworkDiagram />
+    </div>
+  ) : scene.id === '06' ? (
+    <div class="scene-grid payment-scene">
+      <div class="scene-copy">
+        <p class="kicker"><span>06</span> La operación</p>
+        <h1 id="title-06" tabindex="-1">¿Qué pasa cuando hacemos <em>un pago?</em></h1>
+        <p class="deck">Probá qué cambia cuando la cuenta receptora tiene habilitada la condición para mantener este activo.</p>
+      </div>
+      <PaymentDemo />
+    </div>
+  ) : (
+    <div class="scene-grid editorial-scene">
+      <div class="scene-copy">
+        <p class="kicker"><span>{scene.id}</span> {scene.eyebrow}</p>
+        <h1 id={`title-${scene.id}`} tabindex="-1">{scene.title}</h1>
+        <p class="deck">{scene.deck}</p>
+      </div>
+      <div>
+        <EditorialSteps entries={scene.entries}/>
+        {stage && scene.link && <a class="editorial-link" href={scene.link[0]}>{scene.link[1]} ↗</a>}
+      </div>
+    </div>
+  )}
+  {!stage && (
+    <div class="editorial-body">
+      {scene.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      {scene.link && <p><a class="editorial-link" href={scene.link[0]}>{scene.link[1]} ↗</a></p>}
+    </div>
+  )}
+</article>

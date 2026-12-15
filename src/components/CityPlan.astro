@@ -1,0 +1,33 @@
+<figure class="city">
+  <svg viewBox="0 0 600 620" role="img" aria-labelledby="city-title city-desc">
+    <title id="city-title">La trama de La Plata</title>
+    <desc id="city-desc">Esquema de manzanas y diagonales. Una línea une el centro con el exterior de la trama.</desc>
+    <defs>
+      <pattern id="blocks" width="33" height="33" patternUnits="userSpaceOnUse">
+        <rect x="3" y="3" width="25" height="25" rx="2" fill="#205446"/>
+      </pattern>
+      <pattern id="city-ticks" width="19" height="19" patternUnits="userSpaceOnUse">
+        <path d="M0 0h2m-2 0v2" stroke="#a6b5a0" stroke-width="1" />
+      </pattern>
+      <clipPath id="city-boundary"><path d="M83 102H516V533H83z"/></clipPath>
+    </defs>
+    <rect width="600" height="620" fill="#e7ebd9"/>
+    <rect x="19" y="21" width="562" height="578" fill="url(#city-ticks)" stroke="#7f9581"/>
+    <g class="city-grid" transform="rotate(-12 300 317)" clip-path="url(#city-boundary)">
+      <rect x="83" y="102" width="433" height="431" fill="#d1d9c2"/>
+      <rect x="83" y="102" width="433" height="431" fill="url(#blocks)"/>
+      <path d="M84 102 516 533M516 102 84 533M84 317H516M300 102V533" stroke="#e7ebd9" stroke-width="12"/>
+      <path d="M84 171 445 533M154 102l362 362M84 463 445 102M154 533l362-362" stroke="#e7ebd9" stroke-width="3"/>
+      <path d="M287 303h26v27h-26zM188 311h20v13h-20zM394 311h20v13h-20zM293 213h15v20h-15zM293 406h15v20h-15z" fill="#dafa72"/>
+    </g>
+    <path d="M300 318 485 121h60" fill="none" stroke="#1a3329" stroke-width="2" stroke-dasharray="4 6"/>
+    <circle cx="300" cy="318" r="19" fill="#dafa72" stroke="#1a3329" stroke-width="2"/>
+    <circle cx="300" cy="318" r="5" fill="#1a3329"/>
+    <circle cx="546" cy="121" r="10" fill="#dafa72" stroke="#1a3329" stroke-width="2"/>
+    <path d="M541 121h10m-5-5v10" stroke="#1a3329" stroke-width="1.5"/>
+    <text x="36" y="54" class="svg-note">LA PLATA / AR</text>
+    <path d="M44 526v35m-8-27 8-9 8 9" stroke="#1a3329" stroke-width="1.5" fill="none"/>
+    <text x="39" y="584" class="svg-note">N</text>
+    <text x="562" y="584" text-anchor="end" class="svg-note">TRAZADO ESQUEMÁTICO</text>
+  </svg>
+</figure>

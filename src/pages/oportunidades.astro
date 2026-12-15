@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+
+const paths = [
+  ['Aprender', 'Elegí un tema en la documentación oficial de Stellar.', 'https://developers.stellar.org/docs/learn/fundamentals'],
+  ['Contribuir', 'Explorá los proyectos abiertos y sus issues.', 'https://github.com/stellar'],
+  ['Competir', 'Buscá hackathons y encuentros en el calendario oficial.', 'https://stellar.org/events'],
+  ['Construir', 'Conocé las condiciones de Stellar Community Fund.', 'https://communityfund.stellar.org/'],
+  ['Conectar', 'Encontrá los canales de la comunidad Stellar.', 'https://stellar.org/community'],
+  ['Explorar carreras', 'Consultá el portal profesional de Stellar Development Foundation.', 'https://stellar.org/foundation/careers'],
+];
+---
+<Base title="Tu próximo movimiento" mode="opportunities">
+  <section class="directory frame">
+    <h1>Tu próximo <em>movimiento.</em></h1>
+    <p class="deck">Hay más de una forma de participar. Elegí un próximo paso que te sirva.</p>
+    <ul class="resource-list">
+      {paths.map(([title, description, href]) => (
+        <li><a {href}><strong>{title}</strong><span>{description}</span><Icon name="external"/></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import SceneNav from '../components/SceneNav.astro';
+import Icon from '../components/Icon.astro';
+import { scenes as allScenes, readPath } from '../lib/story.js';
+---
+<Base title="Presentación" mode="presentation">
+  <div slot="action" class="presentation-actions">
+    <a class="button button-quiet" data-reading href={readPath(allScenes[0])}>Leer</a>
+    <button class="button button-ink" data-fullscreen type="button" hidden aria-label="Activar pantalla completa">
+      <span data-expand><Icon name="fullscreen" size={20}/></span>
+      <span data-contract hidden><Icon name="minimize" size={20}/></span>
+      <span class="fullscreen-text">Pantalla completa</span>
+    </button>
+  </div>
+  <div class="frame presentation" data-presentation>
+    {allScenes.map((scene) => <Scene {scene} mode="presentation" />)}
+  </div>
+  <div slot="footer" data-presentation-nav hidden>
+    <SceneNav mode="presentation"/>
+    <p class="sr-only" role="status" data-presentation-status></p>
+  </div>
+</Base>
+<script>
+  const stage = document.querySelector('[data-presentation]');
+  const scenes = Array.from(stage.querySelectorAll('[data-scene]'));
+  const links = document.querySelectorAll('[data-select]');
+  const previous = document.querySelector('[data-previous]');
+  const next = document.querySelector('[data-next]');
+  const fullscreen = document.querySelector('[data-fullscreen]');
+  const reading = document.querySelector('[data-reading]');
+  const message = document.querySelector('[data-presentation-status]');
+  let current = 0;
+
+  function render(index, focus = false) {
+    current = index;
+    const scene = scenes[current];
+    const slug = scene.dataset.scene;
+    scenes.forEach((element) => { element.hidden = element !== scene; });
+    links.forEach((link) => {
+      if (link.dataset.select === slug) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+    previous.disabled = current === 0;
+    next.disabled = current === scenes.length - 1;
+    reading.href = scene.dataset.readPath;
+    message.textContent = `Escena ${current + 1} de ${scenes.length}`;
+    if (focus) scene.querySelector('h1').focus({ preventScroll: true });
+  }
+
+  function readHash() {
+    const index = scenes.findIndex((scene) => `#${scene.dataset.scene}` === location.hash);
+    render(Math.max(0, index));
+  }
+
+  function go(index) {
+    if (index < 0 || index >= scenes.length || index === current) return;
+    const hash = `#${scenes[index].dataset.scene}`;
+    if (location.protocol === 'file:') location.hash = hash;
+    else history.pushState(null, '', hash);
+    render(index, true);
+    window.scrollTo({ top: 0 });
+  }
+
+  links.forEach((link, index) => link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    go(index);
+  }));
+  previous.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  window.addEventListener('popstate', readHash);
+  window.addEventListener('hashchange', () => {
+    readHash();
+    if (location.protocol === 'file:') window.scrollTo({ top: 0 });
+  });
+  window.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
+      event.target instanceof Element && event.target.closest('input, select, textarea, [contenteditable]')) return;
+
+    const offsets = { ArrowLeft: -1, ArrowRight: 1, PageUp: -1, PageDown: 1 };
+    if (!(event.key in offsets)) return;
+    event.preventDefault();
+    go(current + offsets[event.key]);
+  });
+
+  fullscreen.hidden = !document.fullscreenEnabled;
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      message.textContent = 'El navegador no pudo activar la pantalla completa.';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const active = Boolean(document.fullscreenElement);
+    fullscreen.setAttribute('aria-label', active ? 'Salir de pantalla completa' : 'Activar pantalla completa');
+    fullscreen.querySelector('.fullscreen-text').textContent = active ? 'Salir de pantalla completa' : 'Pantalla completa';
+    fullscreen.querySelector('[data-expand]').hidden = active;
+    fullscreen.querySelector('[data-contract]').hidden = !active;
+  });
+
+  readHash();
+  document.querySelector('[data-presentation-nav]').hidden = false;
+  if (location.hash) window.scrollTo({ top: 0 });
+</script>

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { contributions } from '../../lib/contributions.js';
+---
+<Base title="Contribuir" mode="contributions">
+  <section class="directory frame">
+    <h1>Hoy <em>empezamos.</em></h1>
+    <p class="deck">Una explicación, un caso, una prueba o una visualización pueden mejorar lo que otra persona aprende acá.</p>
+    <div class="editorial-body">
+      <p>Cada aporte tiene un archivo propio. Elegí una tarea educativa, técnica o visual y consultá su consigna.</p>
+      <p>Cuando el repositorio esté disponible en GitHub, vas a poder editar el archivo desde el navegador y proponer un pull request.</p>
+    </div>
+    <details class="contents">
+      <summary>Archivos de contribución <span>{contributions.length} fichas</span></summary>
+      <ol class="aporte-list">{contributions.map(({ id, title, category }) => <li><a href={`/contribuir/${id}/`}>{id} · {title}</a><small>{category}</small></li>)}</ol>
+    </details>
+  </section>
+</Base>

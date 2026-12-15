@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Scene from './Scene.astro';
+import SceneNav from './SceneNav.astro';
+import Icon from './Icon.astro';
+import { scenes, readPath, presentPath } from '../lib/story.js';
+
+const { scene } = Astro.props;
+const position = scenes.indexOf(scene);
+const previous = scenes[position - 1];
+const next = scenes[position + 1];
+---
+<Base title={scene.id === '01' ? undefined : scene.title}>
+  <a slot="action" class="button button-ink present-link" href={presentPath(scene)}><span>Presentar</span> <Icon name="fullscreen" size={17}/></a>
+  <div class="frame reading"><Scene {scene} /></div>
+  <div slot="footer">
+    <SceneNav active={scene.id} {previous} {next} />
+    <details class="contents frame">
+      <summary>Explorar las escenas <span>12 escenas</span></summary>
+      <ol>{scenes.map((item) => <li><a href={readPath(item)} aria-current={item === scene ? 'page' : undefined}>{item.title}</a></li>)}</ol>
+    </details>
+  </div>
+</Base>
