@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/urls.js';
 import Wordmark from '../components/Wordmark.astro';
 import '../styles/site.css';
 
@@ -17,9 +18,9 @@ const { title, mode = 'reading' } = Astro.props;
     <header class="masthead frame">
       <Wordmark />
       <nav class="site-nav" aria-label="Navegación principal">
-        <a href="/" aria-current={mode === 'reading' ? 'location' : undefined}>Lectura</a>
-        <a href="/oportunidades/" aria-current={mode === 'opportunities' ? 'page' : undefined}>Oportunidades</a>
-        <a href="/contribuir/" aria-current={mode === 'contributions' ? 'page' : undefined}>Contribuir</a>
+        <a href={sitePath('/')} aria-current={mode === 'reading' ? 'location' : undefined}>Lectura</a>
+        <a href={sitePath('/oportunidades/')} aria-current={mode === 'opportunities' ? 'page' : undefined}>Oportunidades</a>
+        <a href={sitePath('/contribuir/')} aria-current={mode === 'contributions' ? 'page' : undefined}>Contribuir</a>
       </nav>
       <slot name="action" />
     </header>

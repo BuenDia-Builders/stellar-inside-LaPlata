@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
-import SceneNav from '../components/SceneNav.astro';
+import PresentationNav from '../components/PresentationNav.astro';
 import Icon from '../components/Icon.astro';
 import { scenes as allScenes, readPath } from '../lib/story.js';
 ---
@@ -9,8 +9,7 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
   <div slot="action" class="presentation-actions">
     <a class="button button-quiet" data-reading href={readPath(allScenes[0])}>Leer</a>
     <button class="button button-ink" data-fullscreen type="button" hidden aria-label="Activar pantalla completa">
-      <span data-expand><Icon name="fullscreen" size={20}/></span>
-      <span data-contract hidden><Icon name="minimize" size={20}/></span>
+      <Icon name="fullscreen" size={20}/>
       <span class="fullscreen-text">Pantalla completa</span>
     </button>
   </div>
@@ -18,7 +17,7 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
     {allScenes.map((scene) => <Scene {scene} mode="presentation" />)}
   </div>
   <div slot="footer" data-presentation-nav hidden>
-    <SceneNav mode="presentation"/>
+    <PresentationNav/>
     <p class="sr-only" role="status" data-presentation-status></p>
   </div>
 </Base>
@@ -31,7 +30,17 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
   const fullscreen = document.querySelector('[data-fullscreen]');
   const reading = document.querySelector('[data-reading]');
   const message = document.querySelector('[data-presentation-status]');
+  const exitFullscreen = document.querySelector('[data-exit-fullscreen]');
+  const progress = document.querySelector('[data-progress]');
+  const progressLabel = document.querySelector('[data-progress-label]');
+  const jump = document.querySelector('.scene-jump');
+  let changedFullscreenWithControls = false;
   let current = 0;
+
+  function resetScroll() {
+    document.getElementById('contenido').scrollTop = 0;
+    window.scrollTo({ top: 0 });
+  }
 
   function render(index, focus = false) {
     current = index;
@@ -45,6 +54,8 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
     previous.disabled = current === 0;
     next.disabled = current === scenes.length - 1;
     reading.href = scene.dataset.readPath;
+    progress.value = current + 1;
+    progressLabel.textContent = `${String(current + 1).padStart(2, '0')} / ${scenes.length}`;
     message.textContent = `Escena ${current + 1} de ${scenes.length}`;
     if (focus) scene.querySelector('h1').focus({ preventScroll: true });
   }
@@ -60,49 +71,76 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
     if (location.protocol === 'file:') location.hash = hash;
     else history.pushState(null, '', hash);
     render(index, true);
-    window.scrollTo({ top: 0 });
+    resetScroll();
   }
 
   links.forEach((link, index) => link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    go(index);
+    jump.open = false;
+    if (index === current) scenes[current].querySelector('h1').focus({ preventScroll: true });
+    else go(index);
   }));
   previous.addEventListener('click', () => go(current - 1));
   next.addEventListener('click', () => go(current + 1));
-  window.addEventListener('popstate', readHash);
+  window.addEventListener('popstate', () => { readHash(); resetScroll(); });
   window.addEventListener('hashchange', () => {
     readHash();
-    if (location.protocol === 'file:') window.scrollTo({ top: 0 });
+    if (location.protocol === 'file:') resetScroll();
   });
   window.addEventListener('keydown', (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
-      event.target instanceof Element && event.target.closest('input, select, textarea, [contenteditable]')) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
+    if (jump.open) {
+      if (event.key === 'Escape') {
+        jump.open = false;
+        jump.querySelector('summary').focus();
+      }
+      return;
+    }
+    if (event.target instanceof Element && event.target.closest('input, select, textarea, [contenteditable]')) return;
 
-    const offsets = { ArrowLeft: -1, ArrowRight: 1, PageUp: -1, PageDown: 1 };
-    if (!(event.key in offsets)) return;
+    const destinations = new Map([
+      ['ArrowLeft', current - 1], ['ArrowRight', current + 1],
+      ['PageUp', current - 1], ['PageDown', current + 1],
+      ['Home', 0], ['End', scenes.length - 1],
+    ]);
+    if (!destinations.has(event.key)) return;
     event.preventDefault();
-    go(current + offsets[event.key]);
+    go(destinations.get(event.key));
   });
 
   fullscreen.hidden = !document.fullscreenEnabled;
   fullscreen.addEventListener('click', async () => {
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
+      changedFullscreenWithControls = true;
+      await document.documentElement.requestFullscreen();
     } catch {
+      changedFullscreenWithControls = false;
       message.textContent = 'El navegador no pudo activar la pantalla completa.';
     }
   });
+  exitFullscreen.addEventListener('click', async () => {
+    try {
+      changedFullscreenWithControls = true;
+      await document.exitFullscreen();
+    } catch {
+      changedFullscreenWithControls = false;
+      message.textContent = 'El navegador no pudo salir de pantalla completa.';
+    }
+  });
   document.addEventListener('fullscreenchange', () => {
-    const active = Boolean(document.fullscreenElement);
-    fullscreen.setAttribute('aria-label', active ? 'Salir de pantalla completa' : 'Activar pantalla completa');
-    fullscreen.querySelector('.fullscreen-text').textContent = active ? 'Salir de pantalla completa' : 'Pantalla completa';
-    fullscreen.querySelector('[data-expand]').hidden = active;
-    fullscreen.querySelector('[data-contract]').hidden = !active;
+    const active = document.fullscreenElement === document.documentElement;
+    document.documentElement.toggleAttribute('data-projecting', active);
+    exitFullscreen.hidden = !active;
+    if (changedFullscreenWithControls || !active && document.activeElement === exitFullscreen) {
+      if (active) scenes[current].querySelector('h1').focus({ preventScroll: true });
+      else fullscreen.focus();
+    }
+    changedFullscreenWithControls = false;
   });
 
   readHash();
+  stage.dataset.ready = '';
   document.querySelector('[data-presentation-nav]').hidden = false;
-  if (location.hash) window.scrollTo({ top: 0 });
+  if (location.hash) resetScroll();
 </script>

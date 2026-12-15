@@ -1,28 +1,18 @@
 ---
-import { scenes, readPath, presentPath } from '../lib/story.js';
+import { scenes, readPath } from '../lib/story.js';
 import Icon from './Icon.astro';
-const { active = '01', previous, next, mode = 'reading' } = Astro.props;
-const isPresentation = mode === 'presentation';
+const { active = '01', previous, next } = Astro.props;
 ---
 <nav class="scene-nav frame" aria-label="Escenas">
   <div class="scene-links">
-    {(isPresentation ? scenes : [previous, scenes.find((scene) => scene.id === active), next].filter(Boolean)).map((scene) => (
-      <a href={isPresentation ? presentPath(scene) : readPath(scene)} data-select={scene.slug} aria-label={scene.title} title={scene.title} aria-current={scene.id === active ? 'step' : undefined}>
-        <span>{scene.id}</span>{!isPresentation && scene.short}
+    {[previous, scenes.find((scene) => scene.id === active), next].filter(Boolean).map((scene) => (
+      <a href={readPath(scene)} aria-label={scene.title} title={scene.title} aria-current={scene.id === active ? 'step' : undefined}>
+        <span>{scene.id}</span>{scene.short}
       </a>
     ))}
   </div>
   <div class="scene-arrows">
-    {isPresentation ? (
-      <>
-        <button class="arrow" data-previous type="button" aria-label="Escena anterior"><Icon name="left"/></button>
-        <button class="arrow" data-next type="button" aria-label="Escena siguiente"><Icon name="right"/></button>
-      </>
-    ) : (
-      <>
-        {previous && <a class="arrow" href={readPath(previous)} aria-label="Escena anterior"><Icon name="left"/></a>}
-        {next && <a class="arrow" href={readPath(next)} aria-label="Escena siguiente"><Icon name="right"/></a>}
-      </>
-    )}
+    {previous && <a class="arrow" href={readPath(previous)} aria-label="Escena anterior"><Icon name="left"/></a>}
+    {next && <a class="arrow" href={readPath(next)} aria-label="Escena siguiente"><Icon name="right"/></a>}
   </div>
 </nav>

@@ -1,24 +1,57 @@
 ---
+import { sitePath } from '../lib/urls.js';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-
-const paths = [
-  ['Aprender', 'Elegí un tema en la documentación oficial de Stellar.', 'https://developers.stellar.org/docs/learn/fundamentals'],
-  ['Contribuir', 'Explorá los proyectos abiertos y sus issues.', 'https://github.com/stellar'],
-  ['Competir', 'Buscá hackathons y encuentros en el calendario oficial.', 'https://stellar.org/events'],
-  ['Construir', 'Conocé las condiciones de Stellar Community Fund.', 'https://communityfund.stellar.org/'],
-  ['Conectar', 'Encontrá los canales de la comunidad Stellar.', 'https://stellar.org/community'],
-  ['Explorar carreras', 'Consultá el portal profesional de Stellar Development Foundation.', 'https://stellar.org/foundation/careers'],
-];
+import { routes, verifiedOn } from '../lib/opportunities.js';
+import { edition } from '../lib/edition.js';
 ---
 <Base title="Tu próximo movimiento" mode="opportunities">
-  <section class="directory frame">
-    <h1>Tu próximo <em>movimiento.</em></h1>
-    <p class="deck">Hay más de una forma de participar. Elegí un próximo paso que te sirva.</p>
-    <ul class="resource-list">
-      {paths.map(([title, description, href]) => (
-        <li><a {href}><strong>{title}</strong><span>{description}</span><Icon name="external"/></a></li>
-      ))}
-    </ul>
-  </section>
+  <div class="directory frame opportunities">
+    <header class="opportunities-intro">
+      <h1>Tu próximo <em>movimiento.</em></h1>
+      <p class="deck">Elegí lo que querés hacer con Stellar y llevate un primer paso concreto.</p>
+      <nav aria-label="Recorridos de oportunidades">
+        <ul>{routes.map(({ id, label }) => <li><a href={`#${id}`}>{label} <span aria-hidden="true">↓</span></a></li>)}</ul>
+      </nav>
+    </header>
+    {routes.map((route) => (
+      <section id={route.id} class="opportunity-route" aria-labelledby={`titulo-${route.id}`}>
+        <header>
+          <p class="kicker">{route.label}</p>
+          <h2 id={`titulo-${route.id}`}>{route.question}</h2>
+          <p>{route.summary}</p>
+        </header>
+        <div class="opportunity-body">
+          <p class="opportunity-start"><strong>Empezá por acá</strong>{route.start}</p>
+          <p><a href={sitePath(route.internal[0])}>{route.internal[1]} <span aria-hidden="true">→</span></a></p>
+          <div class="opportunity-resources">
+            {route.resources.map((item, index) => (
+              <details open={index === 0}>
+                <summary>{item.title}</summary>
+                <p>{item.description}</p>
+                <dl>
+                  <div><dt>Para quién</dt><dd>{item.audience}</dd></div>
+                  <div><dt>Qué necesitás</dt><dd>{item.knowledge}</dd></div>
+                  <div><dt>Qué te llevás</dt><dd>{item.outcome}</dd></div>
+                  <div><dt>Primer paso</dt><dd>{item.first}</dd></div>
+                  <div><dt>Qué podés hacer</dt><dd>{item.action}</dd></div>
+                </dl>
+                <p class="opportunity-source">
+                  <a href={item.href}>Abrir fuente oficial <span class="sr-only"> de {item.title}</span><Icon name="external" size={15}/></a>
+                  {item.temporal && <small>Fuente verificada el <time datetime={verifiedOn}>14 de diciembre de 2026</time>. Consultá el estado vigente en el sitio oficial.</small>}
+                </p>
+              </details>
+            ))}
+          </div>
+          {route.id === 'conectar' && (
+            <aside class="opportunity-local">
+              <h3>Volver a encontrarnos en {edition.city}</h3>
+              <p>{edition.organizer} impulsa el encuentro. Podés guardar tu primer aporte y retomarlo en el próximo encuentro local.</p>
+              {edition.communityUrl ? <a href={edition.communityUrl}>Abrir el canal local</a> : <p>Canal local pendiente de confirmación.</p>}
+            </aside>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
 </Base>

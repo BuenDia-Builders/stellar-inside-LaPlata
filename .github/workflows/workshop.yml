@@ -1,0 +1,29 @@
+name: Validar formato del aporte
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  formato:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Preparar el validador de la rama base
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Leer los archivos candidatos sin ejecutarlos
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: candidato
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verificar el diff con código de la base
+        run: node base/scripts/validar-pr.mjs candidato

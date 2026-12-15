@@ -1,9 +1,24 @@
 # Contribuir a Stellar Inside
 
-Elegí un desafío en la sección **Contribuir**. Cada ficha muestra qué podés aportar y qué escena conviene explorar primero. Hay tareas educativas, técnicas y visuales.
+Elegí un desafío en **Contribuir**. Cada ficha indica su ID, tiempo estimado, objetivo, archivo, instrucciones y cómo comprobar el aporte. El workshop se hace desde el navegador.
 
-Cuando el repositorio esté disponible en GitHub, abrí el archivo `src/content/aportes/NN.md` que corresponde a la ficha. Editá la sección **Tu aporte** desde el navegador. Mantené los metadatos y la consigna. Revisá la vista previa y creá un commit con un mensaje descriptivo. Abrí un pull request desde tu rama hacia la rama principal del proyecto e incluí cómo verificaste el cambio.
+1. Abrí **Editar en GitHub** en tu ficha cuando el repositorio esté habilitado. Creá un fork si GitHub lo solicita y usá una rama propia.
+2. Cambiá solo tu archivo en `workshop/aportes/`. Revisá la vista previa y el diff. Creá un commit desde tu cuenta con un mensaje descriptivo.
+3. Abrí un pull request hacia la rama principal del proyecto. Incluí el ID, qué cambiaste y cómo lo verificaste. En el evento, compartí su enlace con una organizadora.
+4. Si te piden un ajuste, usá la misma rama y el mismo PR. Después del evento, podés volver al catálogo o a la página **Oportunidades** para elegir qué seguir explorando.
 
-Explicá los resultados con tus propias palabras. Citá fuentes oficiales para afirmaciones sobre Stellar y usá datos ficticios en ejemplos. La participación requiere un navegador y una cuenta de GitHub.
+Explicá con tus palabras, citá las fuentes oficiales y usá datos ficticios. Para tareas de testing, escribí el caso y describí qué comprobaste. Las mantenedoras pueden ejecutar el caso tras la revisión del cambio.
 
-Para cambiar componentes o código del sitio, las instrucciones de desarrollo están en el [README](README.md).
+Antes de tu primer commit público, revisá **Settings → Emails** en GitHub. Si preferís mantener privado tu correo, activá **Keep my email addresses private** antes de editar. La opción aplica a commits nuevos hechos desde GitHub. [Privacidad del correo en commits](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+
+## Incorporación de aportes revisados
+
+El workflow comprueba el diff y el formato con código de la rama base y permisos de lectura. La comprobación de sintaxis de JavaScript no lo ejecuta. El build usa las plantillas iniciales y resultados materializados por una mantenedora. Los archivos de trabajo de los PRs no se cargan como módulos del sitio.
+
+Después de revisar e integrar un aporte, ejecutá `node scripts/publicar-aporte.mjs ID SHA --revisado` desde el repositorio con el SHA completo de la versión revisada en el historial integrado. Revisá el JSON de publicación y el build antes de confirmar el cambio de publicación. El JavaScript entregado se presenta como ejemplo de código y los elementos interactivos usan datos validados y componentes del proyecto. Las versiones públicas quedan bajo `src/content/aportes-revisados/` con su procedencia.
+
+Los enlaces de edición se configuran en `config/publication.mjs` cuando se confirma el remoto. Las instrucciones para el entorno de desarrollo están en el [README](README.md).
+
+## Licencias de contribución
+
+Al proponer un cambio para integrar, aportá material propio o autorizado bajo la [licencia aplicable](docs/LICENCIAS.md). El código usa Apache-2.0 y el contenido y las ilustraciones originales usan CC BY 4.0. Identificá recursos de terceros, sus términos y los créditos necesarios.

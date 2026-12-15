@@ -1,0 +1,28 @@
+---
+const { quiz, incorrect } = Astro.props;
+---
+<form class="workshop-quiz" data-workshop-quiz data-correct={quiz.correcta}>
+  <fieldset>
+    <legend>{quiz.pregunta}</legend>
+    {quiz.opciones.map((option, index) => (
+      <label><input required type="radio" name="opcion" value={index}/> {option}</label>
+    ))}
+  </fieldset>
+  <button class="button button-ink" type="submit" hidden>Comprobar</button>
+  <p role="status" data-quiz-result></p>
+  <span hidden data-quiz-right>{quiz.feedback}</span>
+  <span hidden data-quiz-wrong>{incorrect || 'Revisá la escena y probá otra vez.'}</span>
+  <noscript><p>Respuesta: {quiz.opciones[quiz.correcta]}. {quiz.feedback}</p></noscript>
+</form>
+<script>
+  for (const form of document.querySelectorAll('[data-workshop-quiz]')) {
+    form.querySelector('button').hidden = false;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const choice = form.querySelector('input:checked');
+      if (!choice) return;
+      const feedback = choice.value === form.dataset.correct ? '[data-quiz-right]' : '[data-quiz-wrong]';
+      form.querySelector('[data-quiz-result]').textContent = form.querySelector(feedback).textContent;
+    });
+  }
+</script>

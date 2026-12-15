@@ -1,18 +1,56 @@
 ---
+import { sitePath } from '../../lib/urls.js';
 import Base from '../../layouts/Base.astro';
+import { edition } from '../../lib/edition.js';
 import { contributions } from '../../lib/contributions.js';
 ---
 <Base title="Contribuir" mode="contributions">
-  <section class="directory frame">
+  <section class="directory frame workshop">
     <h1>Hoy <em>empezamos.</em></h1>
-    <p class="deck">Una explicación, un caso, una prueba o una visualización pueden mejorar lo que otra persona aprende acá.</p>
-    <div class="editorial-body">
-      <p>Cada aporte tiene un archivo propio. Elegí una tarea educativa, técnica o visual y consultá su consigna.</p>
-      <p>Cuando el repositorio esté disponible en GitHub, vas a poder editar el archivo desde el navegador y proponer un pull request.</p>
+    <p class="deck">Elegí un desafío de 5 a 10 minutos y dejá un aporte que otra persona pueda usar.</p>
+    <div class="workshop-overview">
+      <p>{edition.name} · {edition.date} · {edition.organizer}</p>
+      <p>Si estás en el encuentro, buscá el ID que te asignaron. Cada desafío tiene un archivo propio y se puede hacer con un navegador y una cuenta de GitHub.</p>
     </div>
-    <details class="contents">
-      <summary>Archivos de contribución <span>{contributions.length} fichas</span></summary>
-      <ol class="aporte-list">{contributions.map(({ id, title, category }) => <li><a href={`/contribuir/${id}/`}>{id} · {title}</a><small>{category}</small></li>)}</ol>
-    </details>
+    <div class="workshop-filter" hidden>
+      <label for="buscar-desafio">Buscar por ID, título o tipo</label>
+      <input id="buscar-desafio" type="search" placeholder="Ejemplo: 06 o R02" />
+      <p role="status" data-total></p>
+    </div>
+    <ol class="workshop-index">
+      {contributions.map(({ id, title, category, minutes }) => (
+        <li data-challenge={`${id} ${title} ${category}`}>
+          <a href={sitePath(`/contribuir/${id}/`)}><span class="workshop-id">{id}</span><strong>{title}</strong><span class="workshop-category">{category} · {minutes} min</span></a>
+        </li>
+      ))}
+    </ol>
+    <div class="workshop-continuity">
+      <h2>Después del encuentro</h2>
+      <p>Podés volver a explorar los ejemplos revisados, proponer otra mejora o buscar proyectos y recursos de Stellar.</p>
+      <a href={sitePath('/oportunidades/')}>Explorar oportunidades y recursos ↗</a>
+    </div>
   </section>
 </Base>
+<script>
+  const filter = document.querySelector('.workshop-filter');
+  const search = document.querySelector('#buscar-desafio');
+  const total = document.querySelector('[data-total]');
+  const cards = Array.from(document.querySelectorAll('[data-challenge]'));
+  const normalized = (value) => value.toLocaleLowerCase('es').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  function applyFilter() {
+    const query = normalized(search.value.trim());
+    const match = /^(r?)(\d{1,2})$/.exec(query);
+    const id = match ? `${match[1]}${match[2].padStart(2, '0')}` : '';
+    let visible = 0;
+    for (const card of cards) {
+      const item = normalized(card.dataset.challenge);
+      const matches = id ? item.split(' ')[0] === id : item.includes(query);
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    total.textContent = visible === 0 ? 'No hay desafíos con esa búsqueda.' : `${visible} de ${cards.length} desafíos`;
+  }
+  filter.hidden = false;
+  applyFilter();
+  search.addEventListener('input', applyFilter);
+</script>

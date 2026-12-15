@@ -1,4 +1,7 @@
-<a class="brand" href="/" aria-label="Stellar Inside, inicio">
+---
+import { sitePath } from '../lib/urls.js';
+---
+<a class="brand" href={sitePath('/')} aria-label="Stellar Inside, inicio">
   <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
     <rect width="36" height="36" rx="2" fill="currentColor"/>
     <path d="M18 5v26M5 18h26M9 9l18 18m0-18L9 27" stroke="var(--paper)" stroke-width="1.5"/>

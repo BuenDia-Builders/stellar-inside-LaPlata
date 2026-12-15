@@ -1,0 +1,21 @@
+---
+import { scenes, presentPath } from '../lib/story.js';
+import Icon from './Icon.astro';
+---
+<nav class="projection-nav frame" aria-label="Controles de presentación">
+  <div class="projection-progress">
+    <progress aria-label="Progreso de la presentación" value="1" max={scenes.length} data-progress></progress>
+    <span aria-hidden="true" data-progress-label>01 / {scenes.length}</span>
+  </div>
+  <details class="scene-jump">
+    <summary>Ir a escena</summary>
+    <ol>{scenes.map((scene) => (
+      <li><a href={presentPath(scene)} data-select={scene.slug}><span>{scene.id}</span>{scene.title}</a></li>
+    ))}</ol>
+  </details>
+  <div class="scene-arrows">
+    <button class="arrow" data-previous type="button" aria-label="Escena anterior"><Icon name="left"/></button>
+    <button class="arrow" data-next type="button" aria-label="Escena siguiente"><Icon name="right"/></button>
+    <button class="arrow" data-exit-fullscreen type="button" aria-label="Salir de pantalla completa" hidden><Icon name="minimize"/></button>
+  </div>
+</nav>
