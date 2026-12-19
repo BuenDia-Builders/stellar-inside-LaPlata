@@ -1,1 +1,2 @@
-Escribí tu aporte en lugar de esta línea.
+En blockchain, probablemente te referís a Trustline (línea de confianza), un concepto utilizado principalmente en la red Stellar.
+Una Trustline es una relación de confianza que un usuario establece con una cuenta emisora para poder mantener y recibir un determinado activo o token en su billetera.
