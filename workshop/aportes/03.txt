@@ -1,1 +1,4 @@
-Escribí tu aporte en lugar de esta línea.
+La diferencia principal es que una operación representa una acción individual, mientras que una transacción puede agrupar varias operaciones que se ejecutan como una unidad.
+Una operación es una acción individual que se realiza dentro de un sistema blockchain y que produce algún efecto sobre su estado. Por ejemplo, transferir criptomonedas de una cuenta a otra.
+Una transacción es una solicitud que se envía a la blockchain para ejecutar una o varias acciones.
+La transacción se firma digitalmente y se envía a la red para su validación y posterior inclusión en un bloque.
