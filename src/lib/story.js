@@ -54,10 +54,10 @@ export const scenes = [
     link: ['https://developers.stellar.org/docs/learn/fundamentals/transactions/list-of-operations#payment', 'Consultar la operación de pago'],
   },
   {
-    id: '07', slug: 'soroban', short: 'Soroban', title: '¿Y si necesitamos una regla propia?',
-    eyebrow: 'Lógica programable', deck: 'Soroban permite ejecutar reglas de producto en la red Stellar.',
+    id: '07', slug: 'soroban', short: 'Soroban', title: '¿Y si el cliente paga al confirmar la entrega?',
+    eyebrow: 'Un pago con una condición', deck: 'Un contrato inteligente es un programa que sigue una regla. En Stellar, esos programas se ejecutan con Soroban.',
     paragraphs: [
-      'Soroban es la plataforma de contratos inteligentes de Stellar. El SDK de Rust permite escribir programas que se compilan a WebAssembly. A la hora de diseñar una regla, conviene evaluar qué necesita ejecutar la red y qué puede resolver la propia aplicación.',
+      'Por ejemplo, el cliente puede dejar el dinero en un contrato que solo permita pagarlo cuando confirme la entrega del trabajo. Alguien tiene que comunicar esa confirmación a la red.',
       'El ejemplo presenta dos estados conceptuales. No ejecuta contratos.',
     ],
     link: ['https://developers.stellar.org/docs/build/smart-contracts/overview', 'Explorar Soroban'],

@@ -502,3 +502,6 @@ html[data-projecting] .payment-status { font-size: clamp(14px, 1.5vw, 22px); }
   [data-ready] .contribution-steps { margin-block: 1vh; }
   [data-ready] .button-large { min-height: clamp(48px, 7vh, 72px); }
 }
+
+.scene-soroban .story-heading, .scene-beneficios .story-heading { max-width: 1160px; }
+.scene-soroban .deck, .scene-beneficios .deck { max-width: 65ch; }

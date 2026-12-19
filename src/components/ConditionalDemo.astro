@@ -1,15 +1,15 @@
 <conditional-demo class="rule" data-result="waiting">
-  <div class="rule-label">Simulación local · Regla ficticia</div>
+  <div class="rule-label">Pago con una condición</div>
   <div class="rule-track">
-    <span>Entrega confirmada</span>
+    <span>Confirmación del cliente</span>
     <span class="rule-arrow" aria-hidden="true">→</span>
-    <strong data-rule-status role="status">Liberación en espera</strong>
+    <strong data-rule-status role="status">Pago en espera</strong>
   </div>
   <div class="rule-actions" hidden>
     <button type="button" class="button button-ink" data-confirm>Confirmar entrega</button>
     <button type="button" class="button button-quiet" data-rule-reset>Reiniciar</button>
   </div>
-  <p class="rule-limit">El botón representa una condición ficticia. El modelo no verifica entregas ni mueve fondos.</p>
+  <p class="rule-limit">En esta simulación, el cliente confirma la entrega con el botón. No se mueve dinero real.</p>
   <noscript><p class="rule-limit">Al confirmar la entrega en el modelo, la regla permite liberar los fondos.</p></noscript>
 </conditional-demo>
 <script>
@@ -22,7 +22,7 @@
       const setState = (complete) => {
         this.dataset.result = complete ? 'allowed' : 'waiting';
         confirm.disabled = complete;
-        status.textContent = complete ? 'Liberación permitida' : 'Liberación en espera';
+        status.textContent = complete ? 'Pago autorizado' : 'Pago en espera';
       };
       actions.hidden = false;
       confirm.addEventListener('click', () => {
