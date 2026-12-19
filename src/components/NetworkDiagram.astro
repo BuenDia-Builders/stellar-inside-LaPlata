@@ -39,9 +39,9 @@ const terms = [
     <text x="310" y="366" text-anchor="middle" class="svg-note network-note">LEDGER DE STELLAR</text>
   </svg>
   <figcaption class="network-terms">
-    {terms.map(({ name, detail }, index) => <details name="terminos-stellar" open={index === 0}>
-      <summary>{name}</summary>
+    {terms.map(({ name, detail }) => <div>
+      <strong>{name}</strong>
       <p>{detail}</p>
-    </details>)}
+    </div>)}
   </figcaption>
 </figure>

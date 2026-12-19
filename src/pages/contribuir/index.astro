@@ -1,17 +1,17 @@
 ---
 import { sitePath } from '../../lib/urls.js';
 import Base from '../../layouts/Base.astro';
-import { edition } from '../../lib/edition.js';
 import { contributions } from '../../lib/contributions.js';
+import PullRequestGuide from '../../components/PullRequestGuide.astro';
 ---
 <Base title="Contribuir" mode="contributions">
   <section class="directory frame workshop">
     <h1>Hoy <em>empezamos.</em></h1>
     <p class="deck">Elegí un desafío de 5 a 10 minutos y dejá un aporte que otra persona pueda usar.</p>
     <div class="workshop-overview">
-      <p>{edition.name} · {edition.date} · {edition.organizer}</p>
       <p>Si estás en el encuentro, buscá el ID que te asignaron. Cada desafío tiene un archivo propio y se puede hacer con un navegador y una cuenta de GitHub.</p>
     </div>
+    <PullRequestGuide links={contributions[0].links}/>
     <div class="workshop-filter" hidden>
       <label for="buscar-desafio">Buscar por ID, título o tipo</label>
       <input id="buscar-desafio" type="search" placeholder="Ejemplo: 06 o R02" />
@@ -27,7 +27,7 @@ import { contributions } from '../../lib/contributions.js';
     <div class="workshop-continuity">
       <h2>Después del encuentro</h2>
       <p>Podés volver a explorar los ejemplos revisados, proponer otra mejora o buscar proyectos y recursos de Stellar.</p>
-      <a href={sitePath('/oportunidades/')}>Explorar oportunidades y recursos ↗</a>
+      <p class="workshop-continuity-link"><a href={sitePath('/oportunidades/')}>Explorar oportunidades y recursos ↗</a></p>
     </div>
   </section>
 </Base>

@@ -2,6 +2,7 @@
 import { sitePath } from '../../lib/urls.js';
 import Base from '../../layouts/Base.astro';
 import WorkshopResult from '../../components/WorkshopResult.astro';
+import PullRequestGuide from '../../components/PullRequestGuide.astro';
 import { contributions } from '../../lib/contributions.js';
 
 export function getStaticPaths() {
@@ -18,32 +19,25 @@ const { id, title, category, minutes, difficulty, scene, objective, useful, step
     <p class="deck">{objective}</p>
     <div class="workshop-detail">
       <div>
-        <h2>Por qué sirve</h2><p>{useful}</p>
         <h2>Qué hacer</h2>
         <ol>{steps.map((step) => <li>{step}</li>)}</ol>
-        <p><strong>Para orientarte. </strong>{example}</p>
-        <p><strong>Cómo verificar tu aporte. </strong>{acceptance}</p>
-        <p><a href={sitePath(`/leer/${scene}/`)}>Abrir escena relacionada</a>{source && <> · <a href={source}>Consultar fuente oficial ↗</a></>}</p>
+        <div class="workshop-note"><h3>Para orientarte</h3><p>{example}</p></div>
+        <div class="workshop-note"><h3>Cómo verificar tu aporte</h3><p>{acceptance}</p></div>
+        <div class="workshop-note"><h3>Por qué sirve</h3><p>{useful}</p></div>
+        <p class="workshop-quiet"><a href={sitePath(`/leer/${scene}/`)}>Abrir escena relacionada</a>{source && <a href={source}>Consultar fuente oficial ↗</a>}</p>
       </div>
       <div>
-        <h2>Archivo de trabajo</h2>
-        <p><code>{file}</code></p>
-        {links ? <div class="workshop-actions"><a class="button button-ink" href={links.edit}>Editar en GitHub ↗</a><a href={links.browse}>Ver archivo ↗</a></div> :
+        <h2>Tu archivo</h2>
+        <p class="workshop-file"><code>{file}</code></p>
+        {links ? <div class="workshop-actions"><a class="button button-ink" href={links.edit}>Editar en GitHub ↗</a></div> :
           <p>El enlace de edición estará disponible cuando se confirme el repositorio de GitHub. Podés revisar el archivo inicial aquí.</p>}
-        <p><a href={`data:text/plain;charset=utf-8,${encodeURIComponent(starter)}`} download={file.split('/').pop()}>Descargar archivo inicial</a></p>
-        <details class="scene-reveal"><summary>Ver archivo inicial</summary><pre class="workshop-code"><code>{starter}</code></pre></details>
-        {reference && <details class="scene-reveal"><summary>Consultar el modelo de referencia</summary><pre class="workshop-code"><code>{reference}</code></pre></details>}
-        <p class="workshop-commit"><strong>Mensaje de commit sugerido</strong><br/><code>{commit}</code></p>
-        <h2>Abrir tu pull request</h2>
-        <ol>
-          <li>Editá solo tu archivo. Si GitHub pide crear un fork, aceptá y usá una rama propia.</li>
-          <li>Revisá el diff y creá el commit con tu cuenta. Podés usar el mensaje sugerido.</li>
-          <li>Proponé el cambio hacia la rama principal del proyecto. En la descripción, incluí el ID, qué cambiaste y cómo lo verificaste.</li>
-          <li>Copiá la URL del PR y compartila con Elisa o Karu. Si falta el PR, podés mostrar el enlace al commit para que te ayuden.</li>
-        </ol>
-        {links && <p><a href={links.compare}>Abrir comparación de ramas ↗</a> · <a href={links.pulls}>Ver pull requests ↗</a></p>}
+        <p class="workshop-quiet">{links && <a href={links.browse}>Ver archivo ↗</a>}<a href={`data:text/plain;charset=utf-8,${encodeURIComponent(starter)}`} download={file.split('/').pop()}>Descargar archivo inicial</a></p>
+        <details class="workshop-fold"><summary>Ver archivo inicial</summary><pre class="workshop-code"><code>{starter}</code></pre></details>
+        {reference && <details class="workshop-fold"><summary>Consultar el modelo de referencia</summary><pre class="workshop-code"><code>{reference}</code></pre></details>}
+        <div class="workshop-commit"><h3>Mensaje de commit sugerido</h3><code>{commit}</code></div>
       </div>
     </div>
+    <PullRequestGuide links={links}/>
     <WorkshopResult {entry}/>
   </section>
 </Base>

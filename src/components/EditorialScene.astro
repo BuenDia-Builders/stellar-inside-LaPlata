@@ -7,10 +7,9 @@ import { paths, careers } from '../lib/resources.js';
 const { scene } = Astro.props;
 
 const tools = [
-  ['Interfaz', 'Lo que usa la persona'],
-  ['SDK', 'Biblioteca para integrar la app'],
-  ['Red Stellar', 'RPC da acceso a datos y funciones'],
-  ['Contrato opcional', 'Soroban ejecuta reglas propias'],
+  ['Documentación', 'Entender los conceptos'],
+  ['Stellar Lab', 'Probar sin escribir código'],
+  ['CLI', 'Programar desde la terminal'],
 ];
 ---
 <header class="story-heading">
@@ -24,7 +23,6 @@ const tools = [
     <div><strong>Elisa</strong><p>Desarrolladora y fundadora de Buen Día Builders.</p></div>
     <span class="community-cross" aria-hidden="true">✳</span>
     <div><strong>Karu</strong><p>Karen, estudiante de sistemas en la UNLP e integrante del ecosistema Stellar.</p></div>
-    <p class="community-caption">Buen Día Builders · Comunidad local de La Plata</p>
   </div>
 )}
 
@@ -37,13 +35,12 @@ const tools = [
         <path d="M3 16h550m-13-9 13 9-13 9" fill="none" stroke="currentColor" stroke-width="2"/>
       </svg>
     </div>
-    <details class="scene-reveal journey-payment">
-      <summary>¿Qué pasa al cobrar?</summary>
+    <div class="journey-payment">
+      <strong>Cobrar el pago</strong>
       <ol aria-label="Ejemplo de recorrido del pago, del cliente hacia la persona freelance">
-        <li>Cliente</li><li>Proveedor</li><li>Conversión o intermediarios</li><li>Freelance</li>
+        <li><span>Cliente</span></li><li><span>Proveedor</span></li><li><span>Conversión o intermediarios</span></li><li><span>Freelance</span></li>
       </ol>
-      <p>El recorrido depende de la moneda, el proveedor y la forma de recibir fondos.</p>
-    </details>
+    </div>
   </div>
 )}
 
@@ -86,14 +83,10 @@ const tools = [
 
 {scene.id === '09' && (
   <div class="tool-map">
-    <ol aria-label="Capas de una aplicación Stellar">
-      {tools.map(([label, detail]) => <li><strong>{label}</strong><span>{detail}</span></li>)}
+    <ol aria-label="Herramientas para empezar">
+      {tools.map(([label, detail], index) => <li><span class="tool-step" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><strong>{label}</strong><span>{detail}</span></li>)}
+      <li class="tool-more"><strong>Y más</strong><span>Hay muchas más herramientas.</span></li>
     </ol>
-    <div class="tool-notes">
-      <p><strong>Documentación</strong> · Entender los conceptos.</p>
-      <p><strong>Stellar Lab</strong> · Explorar operaciones.</p>
-      <p><strong>CLI</strong> · Acompañar el desarrollo.</p>
-    </div>
   </div>
 )}
 
@@ -125,7 +118,14 @@ const tools = [
         <div><dt>Después</dt><dd>El texto explica qué condición faltaba y muestra que los balances se mantuvieron.</dd></div>
       </dl>
     </details>
-    <p class="contribution-flow">Una ficha <span aria-hidden="true">→</span> un commit <span aria-hidden="true">→</span> un pull request</p>
-    <a class="button button-ink" href={sitePath('/contribuir/')}>Abrir los 25 desafíos <Icon name="right" size={17}/></a>
+    <ol class="contribution-steps" aria-label="Cómo hacer tu primer aporte">
+      {[
+        ['Elegí', 'una ficha'],
+        ['Editá', 'tu archivo'],
+        ['Guardá', 'tu cambio'],
+        ['Abrí', 'tu pull request'],
+      ].map(([verb, rest]) => <li><strong>{verb}</strong><span>{rest}</span></li>)}
+    </ol>
+    <a class="button button-ink button-large" href={sitePath('/contribuir/')}>Abrir los 25 desafíos <Icon name="right" size={24}/></a>
   </div>
 )}

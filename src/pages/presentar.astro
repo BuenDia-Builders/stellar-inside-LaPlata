@@ -65,6 +65,33 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
     render(Math.max(0, index));
   }
 
+  // Los desplegables de cada escena se abren de a uno con → (y se cierran con ←),
+  // así se puede presentar sin mouse. Cuando no queda ninguno, → pasa a la escena siguiente.
+  scenes.forEach((scene) => scene.querySelectorAll('details.scene-reveal').forEach((d) => {
+    if (d.open) d.dataset.seen = '';
+  }));
+  function revealNext() {
+    const pending = Array.from(scenes[current].querySelectorAll('details.scene-reveal')).find((d) => !('seen' in d.dataset));
+    if (!pending) return false;
+    pending.open = true;
+    pending.dataset.seen = '';
+    pending.dataset.byKey = '';
+    return true;
+  }
+  function revealBack() {
+    const opened = Array.from(scenes[current].querySelectorAll('details.scene-reveal[data-by-key]'));
+    const last = opened[opened.length - 1];
+    if (!last) return false;
+    last.open = false;
+    delete last.dataset.seen;
+    delete last.dataset.byKey;
+    if (last.name && !scenes[current].querySelector(`details[name="${last.name}"][open]`)) {
+      const before = Array.from(scenes[current].querySelectorAll(`details[name="${last.name}"][data-seen]`)).pop();
+      if (before) before.open = true;
+    }
+    return true;
+  }
+
   function go(index) {
     if (index < 0 || index >= scenes.length || index === current) return;
     const hash = `#${scenes[index].dataset.scene}`;
@@ -98,6 +125,12 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
       return;
     }
     if (event.target instanceof Element && event.target.closest('input, select, textarea, [contenteditable]')) return;
+
+    if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+      if (revealNext()) { event.preventDefault(); return; }
+    } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+      if (revealBack()) { event.preventDefault(); return; }
+    }
 
     const destinations = new Map([
       ['ArrowLeft', current - 1], ['ArrowRight', current + 1],

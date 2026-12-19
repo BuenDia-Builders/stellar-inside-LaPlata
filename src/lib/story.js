@@ -77,7 +77,7 @@ export const scenes = [
   },
   {
     id: '09', slug: 'herramientas', short: 'Herramientas', title: '¿Con qué herramientas cuento?',
-    eyebrow: 'Por dónde empezar', deck: 'Elegí la herramienta según lo que necesitás entender o construir.',
+    eyebrow: 'Por dónde empezar', deck: 'Primero leer, después probar y, cuando quieras, programar.',
     paragraphs: [
       'Si estás explorando por primera vez, elegí una pregunta antes de abrir una herramienta. Stellar Lab ofrece herramientas para explorar operaciones, mientras que Stellar Expert es un explorador de terceros. Para entender un pago, empezá por la definición de operación y seguí con sus condiciones de recepción.',
     ],
