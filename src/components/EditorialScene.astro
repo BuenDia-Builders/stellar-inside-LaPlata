@@ -48,14 +48,14 @@ const tools = [
   <div class="conditions">
     <dl>
       {[
-        ['Velocidad', 'El registro puede liquidar en segundos.'],
-        ['Costo', 'La comisión de red puede ser baja.'],
-        ['Interoperabilidad', 'Distintas apps pueden usar activos compartidos.'],
+        ['Velocidad', 'El pago se confirma en la red en pocos segundos.'],
+        ['Costo', 'La red cobra una pequeña comisión por procesar el pago.'],
+        ['Billeteras', 'El cliente y vos pueden usar aplicaciones distintas si ambas aceptan la misma moneda en Stellar.'],
       ].map(([term, detail]) => <div><dt>{term}</dt><dd>{detail}</dd></div>)}
     </dl>
     <details class="scene-reveal">
-      <summary>Ver las condiciones</summary>
-      <p>Importan las rampas, la liquidez, el emisor y los demás costos del recorrido. El registro por sí solo tampoco demuestra que ocurrió un hecho externo.</p>
+      <summary>¿De qué dependen el plazo y el costo?</summary>
+      <p>El servicio que cambia la moneda y envía los pesos al banco define el tipo de cambio, la comisión y el plazo.</p>
     </details>
   </div>
 )}

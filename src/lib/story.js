@@ -35,10 +35,10 @@ export const scenes = [
     sources: [['https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/assets', 'Activos, emisores y trustlines']],
   },
   {
-    id: '05', slug: 'beneficios', short: 'Beneficios', title: 'Beneficios, con condiciones',
-    eyebrow: 'Decisiones de producto', deck: 'Una red compartida resuelve una parte del problema. Identificá cuál.',
+    id: '05', slug: 'beneficios', short: 'Beneficios', title: '¿Qué cambia al cobrar con Stellar?',
+    eyebrow: 'Del cliente a tu cuenta', deck: 'El pago puede llegar en segundos a tu billetera. ¿Y si querés recibir pesos en el banco?',
     paragraphs: [
-      'Podés comprobar que el ledger registró un movimiento. Para sostener una afirmación sobre el mundo exterior, como la recepción de dinero en una cuenta bancaria, vas a necesitar evidencia del sistema correspondiente.',
+      'En Stellar podés comprobar que el pago llegó a tu billetera. Para saber si los pesos ya están en tu cuenta bancaria, tenés que consultar también al banco.',
     ],
     sources: [
       ['https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering', 'Comisiones y límites de recursos'],
