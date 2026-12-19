@@ -112,6 +112,11 @@ export const scenes = [
     ],
     link: ['/contribuir/', 'Abrir los desafíos'],
   },
+  {
+    id: '13', slug: 'gracias', short: 'Gracias', title: '¡Gracias, La Plata!',
+    eyebrow: 'Stellar Inside', deck: 'Nos vemos en el próximo encuentro.',
+    paragraphs: [],
+  },
 ];
 
 export const readPath = (scene) => sitePath(`/leer/${scene.slug}/`);

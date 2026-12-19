@@ -64,9 +64,9 @@ test('cinco recorridos con acciones y fuentes oficiales', () => {
   }
 });
 
-test('build contiene las 12 escenas, 25 fichas y controles de proyección', () => {
+test('build contiene las 13 escenas, 25 fichas y controles de proyección', () => {
   const html = read(join(dist, 'presentar/index.html'));
-  assert.equal([...html.matchAll(/ data-scene=/g)].length, 12);
+  assert.equal([...html.matchAll(/ data-scene=/g)].length, 13);
   for (const selector of ['data-fullscreen', 'data-progress', 'data-next', 'data-previous', 'data-rule-reset', 'data-reset']) {
     assert(html.includes(selector));
   }
@@ -79,7 +79,7 @@ test('la copia offline contiene los destinos internos y todos sus recursos de in
     assert.doesNotMatch(read(join(offline, page)), /<script(?=[^>]*type="module")[^>]* src=/);
   }
   const files = readdirSync(offline, { recursive: true }).filter((path) => path.endsWith('.html'));
-  assert.equal(files.length, 41);
+  assert.equal(files.length, 42);
   const { base } = resolveHosting();
   for (const name of files) {
     const html = read(join(dist, name));

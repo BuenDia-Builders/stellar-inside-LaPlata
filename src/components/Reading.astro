@@ -16,7 +16,7 @@ const next = scenes[position + 1];
   <div slot="footer">
     <SceneNav active={scene.id} {previous} {next} />
     <details class="contents frame">
-      <summary>Explorar las escenas <span>12 escenas</span></summary>
+      <summary>Explorar las escenas <span>{scenes.length} escenas</span></summary>
       <ol>{scenes.map((item) => <li><a href={readPath(item)} aria-current={item === scene ? 'page' : undefined}>{item.title}</a></li>)}</ol>
     </details>
   </div>

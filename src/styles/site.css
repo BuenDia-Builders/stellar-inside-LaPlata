@@ -518,8 +518,27 @@ html[data-projecting] .payment-status { font-size: clamp(14px, 1.5vw, 22px); }
 .workshop-qr { text-align: center; font-size: clamp(16px, 1.6vw, 22px); line-height: 1.35; }
 .workshop-qr strong { white-space: nowrap; }
 .workshop-qr img { display: block; width: min(100%, 320px); height: auto; margin: 0 auto 20px; }
+.scene-gracias .story-heading { text-align: center; margin-inline: auto; max-width: none; }
+.scene-gracias .kicker { justify-content: center; }
+.scene-gracias h1 { font-size: clamp(56px, 10vw, 150px); }
+.scene-gracias h1 em { color: var(--rust); white-space: nowrap; }
+.scene-gracias .deck { margin-inline: auto; }
+.farewell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(22px, 3.6vw, 54px);
+  margin-top: clamp(36px, 8vh, 96px);
+}
+.farewell .partners { gap: clamp(8px, 1vw, 15px); }
+.farewell .partners img { height: clamp(18px, 2.2vw, 34px); }
+.farewell a { border-left: 1px solid var(--line); padding-left: clamp(22px, 3.6vw, 54px); }
+.farewell a img { display: block; filter: brightness(0); height: clamp(68px, 7.6vw, 116px); }
 @media (max-width: 700px) {
   .workshop-entry { display: grid; grid-template-columns: 1fr; gap: 24px; }
   .workshop-qr img { width: 210px; }
   .button-large { padding: 10px 18px; }
+  .farewell { gap: 14px; }
+  .farewell a { padding-left: 14px; }
+  .farewell .partners img { height: clamp(16px, 5vw, 22px); }
 }
