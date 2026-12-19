@@ -49,7 +49,7 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
     // Measure at a stable width so scaling cannot change line breaks.
     const width = Math.min(stage.clientWidth, 1440);
     slide.style.width = width + 'px';
-    const scale = Math.min(stage.clientWidth / slide.scrollWidth, (viewport.clientHeight - 2) / slide.scrollHeight);
+    const scale = Math.min(stage.clientWidth / slide.scrollWidth, (viewport.clientHeight - 10) / slide.scrollHeight);
     slide.style.zoom = String(Math.max(0.7, scale));
   }
 
