@@ -1,5 +1,6 @@
 ---
 import { sitePath } from '../lib/urls.js';
+import PartnerLogos from '../components/PartnerLogos.astro';
 import Wordmark from '../components/Wordmark.astro';
 import '../styles/site.css';
 
@@ -16,7 +17,7 @@ const { title, mode = 'reading' } = Astro.props;
   <body data-mode={mode}>
     <a class="skip" href="#contenido">Ir al contenido</a>
     <header class="masthead frame">
-      <Wordmark />
+      <div class="header-brands"><Wordmark /><PartnerLogos /></div>
       <nav class="site-nav" aria-label="Navegación principal">
         <a href={sitePath('/')} aria-current={mode === 'reading' ? 'location' : undefined}>Lectura</a>
         <a href={sitePath('/oportunidades/')} aria-current={mode === 'opportunities' ? 'page' : undefined}>Oportunidades</a>

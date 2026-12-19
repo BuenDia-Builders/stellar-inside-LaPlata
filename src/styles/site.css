@@ -79,8 +79,24 @@ h1 em { font-weight: inherit; }
 .intro h1 { font-size: clamp(62px, 8.65vw, 146px); letter-spacing: -.092em; line-height: .83; text-wrap: unset; }
 .intro h1 em { color: var(--rust); }
 .intro-deck { margin-top: 32px; }
-.byline { display: flex; align-items: center; gap: 10px; margin-top: 27px; color: var(--muted); font: 600 11px/1.35 var(--mono); letter-spacing: .045em; text-transform: uppercase; }
-.byline span { display: block; background: var(--line); width: 22px; height: 1px; }
+.header-brands, .partners { display: flex; align-items: center; gap: clamp(9px, 1.25vw, 20px); }
+.header-brands { flex-wrap: wrap; }
+.header-brands .partners { gap: 5px; font-size: 15px; }
+.header-brands .partners img { height: clamp(12px, 1.1vw, 16px); }
+@media (min-width: 701px) and (max-width: 920px) {
+  .masthead { gap: 12px; }
+  .site-nav { gap: 14px; }
+  .fullscreen-text { display: none; }
+}
+@media (max-width: 450px) {
+  .header-brands { gap: 6px; }
+  .masthead .button { padding-inline: 8px; }
+}
+.partners { font: 400 clamp(20px, 2vw, 30px)/1 var(--serif); }
+.partners img { width: auto; height: clamp(18px, 1.85vw, 30px); }
+.partners .baf { filter: brightness(0); }
+.byline { margin-top: 24px; font-size: clamp(15px, 1.4vw, 22px); line-height: 1.45; }
+.byline strong { display: block; font-size: 1.25em; }
 .city { width: 100%; border: 1px solid #859882; }
 .city svg { width: 100%; max-height: 585px; background: var(--moss); }
 .svg-note { font: 600 12px var(--mono); fill: var(--ink); letter-spacing: .10em; }
@@ -180,7 +196,7 @@ body[data-mode="presentation"] .scene:where(:not([hidden])) + .scene:where(:not(
   h1, .network-scene h1 { font-size: clamp(44px, 10vw, 72px); text-wrap: initial; letter-spacing: -.065em; }
   .intro h1 { font-size: clamp(58px, 13vw, 89px); line-height: .86; }
   .deck { margin-top: 16px; font-size: 16px; max-width: 38ch; }
-  .byline { margin-top: 14px; font-size: 10px; }
+  .byline { margin-top: 14px; }
   .city svg { max-height: 320px; }
   .scene-nav { min-height: 61px; gap: 4px; }
   .scene-links { gap: 2px; }
