@@ -49,7 +49,7 @@ export const scenes = [
     id: '06', slug: 'un-pago', short: 'Un pago', title: '¿Qué pasa cuando hacemos un pago?',
     paragraphs: [
       'DEMO es un activo emitido ficticio. En este ejemplo, A tiene 100 unidades y quiere enviar 10 a B. La trustline de B es la condición que el modelo comprueba para saber si esa cuenta puede mantener el activo.',
-      'Hacé una predicción antes de pulsar «Simular pago». Cambiá la condición y compará ambos balances. Una operación es una acción, como enviar un pago. Una transacción agrupa una o más operaciones para enviarlas juntas. Este modelo representa una sola operación y da por satisfechos los demás requisitos del protocolo.',
+      'La simulación muestra cómo cambian los saldos en cada caso. Una operación es una acción, como enviar un pago. Una transacción agrupa una o más operaciones para enviarlas juntas. Este modelo representa una sola operación y supone que se cumplen las demás reglas de la red.',
     ],
     link: ['https://developers.stellar.org/docs/learn/fundamentals/transactions/list-of-operations#payment', 'Consultar la operación de pago'],
   },
