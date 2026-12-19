@@ -452,3 +452,36 @@ html[data-projecting] .payment-status { font-size: clamp(14px, 1.5vw, 22px); }
 @media (max-width: 380px) {
   .opportunity-resources dl > div { display: block; }
 }
+
+/* Keep the controls outside the slide, including on short projector screens. */
+@media (min-width: 701px) and (orientation: landscape) {
+  html:not([data-projecting]) body[data-mode="presentation"]:has([data-ready]) {
+    display: grid;
+    height: 100dvh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  body[data-mode="presentation"]:has([data-ready]) main { overflow: auto; }
+  body[data-mode="presentation"] .presentation[data-ready] {
+    min-height: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+    width: 92%;
+  }
+  body[data-mode="presentation"] .presentation[data-ready] .scene {
+    padding-block: 1.5vh;
+    justify-self: center;
+    width: min(100%, 1440px);
+  }
+  [data-ready] .network-terms div { padding: clamp(8px, 1vw, 16px); overflow-wrap: anywhere; }
+  [data-ready] .tool-map li { padding-inline: 1.5vw; overflow-wrap: anywhere; }
+  [data-ready] :is(.conditions dd, .next-paths span, .contribution-example dd, .tool-map li, .payment-explanation, .rule-limit) {
+    font-size: clamp(16px, 1.45vw, 21px);
+  }
+  [data-ready] :is(.payment-controls legend, .payment-controls label span, .payment-caption) {
+    font-size: clamp(13px, 1.15vw, 18px);
+  }
+  [data-ready] .participation li { font-size: clamp(28px, 4vw, 66px); }
+  [data-ready] .contribution-example { padding-block: 1.5vh; }
+  [data-ready] .contribution-steps { margin-block: 1vh; }
+  [data-ready] .button-large { min-height: clamp(48px, 7vh, 72px); }
+}

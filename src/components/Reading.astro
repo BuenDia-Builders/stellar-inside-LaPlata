@@ -21,3 +21,17 @@ const next = scenes[position + 1];
     </details>
   </div>
 </Base>
+
+<script>
+  window.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target instanceof Element && event.target.closest('input, select, textarea, [contenteditable]')) return;
+    const direction = event.key === 'ArrowRight' ? 'next' : event.key === 'ArrowLeft' ? 'prev' : null;
+    if (!direction) return;
+    const link = document.querySelector<HTMLAnchorElement>(`.scene-arrows a[rel="${direction}"]`);
+    if (link) {
+      event.preventDefault();
+      link.click();
+    }
+  });
+</script>

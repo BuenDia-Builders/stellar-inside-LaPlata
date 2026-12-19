@@ -74,6 +74,10 @@ test('build contiene las 12 escenas, 25 fichas y controles de proyección', () =
 });
 
 test('la copia offline contiene los destinos internos y todos sus recursos de inicio', () => {
+  // Browsers block imports of external modules from file:// URLs.
+  for (const page of ['index.html', 'presentar/index.html']) {
+    assert.doesNotMatch(read(join(offline, page)), /<script(?=[^>]*type="module")[^>]* src=/);
+  }
   const files = readdirSync(offline, { recursive: true }).filter((path) => path.endsWith('.html'));
   assert.equal(files.length, 41);
   const { base } = resolveHosting();

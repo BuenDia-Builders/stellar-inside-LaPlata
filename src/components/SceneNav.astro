@@ -12,7 +12,7 @@ const { active = '01', previous, next } = Astro.props;
     ))}
   </div>
   <div class="scene-arrows">
-    {previous && <a class="arrow" href={readPath(previous)} aria-label="Escena anterior"><Icon name="left"/></a>}
-    {next && <a class="arrow" href={readPath(next)} aria-label="Escena siguiente"><Icon name="right"/></a>}
+    {previous && <a class="arrow" rel="prev" href={readPath(previous)} aria-label="Escena anterior"><Icon name="left"/></a>}
+    {next && <a class="arrow" rel="next" href={readPath(next)} aria-label="Escena siguiente"><Icon name="right"/></a>}
   </div>
 </nav>

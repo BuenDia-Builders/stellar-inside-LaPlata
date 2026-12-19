@@ -21,7 +21,7 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
     <p class="sr-only" role="status" data-presentation-status></p>
   </div>
 </Base>
-<script>
+<script is:inline type="module">
   const stage = document.querySelector('[data-presentation]');
   const scenes = Array.from(stage.querySelectorAll('[data-scene]'));
   const links = document.querySelectorAll('[data-select]');
@@ -36,6 +36,22 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
   const jump = document.querySelector('.scene-jump');
   let changedFullscreenWithControls = false;
   let current = 0;
+
+  const viewport = document.getElementById('contenido');
+  const landscape = matchMedia('(min-width: 701px) and (orientation: landscape)');
+
+  function fitSlide() {
+    const slide = scenes[current];
+    slide.style.removeProperty('zoom');
+    slide.style.removeProperty('width');
+    if (!landscape.matches) return;
+
+    // Measure at a stable width so scaling cannot change line breaks.
+    const width = Math.min(stage.clientWidth, 1440);
+    slide.style.width = width + 'px';
+    const scale = Math.min(stage.clientWidth / slide.scrollWidth, (viewport.clientHeight - 2) / slide.scrollHeight);
+    slide.style.zoom = String(Math.max(0.7, scale));
+  }
 
   function resetScroll() {
     document.getElementById('contenido').scrollTop = 0;
@@ -57,6 +73,7 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
     progress.value = current + 1;
     progressLabel.textContent = `${String(current + 1).padStart(2, '0')} / ${scenes.length}`;
     message.textContent = `Escena ${current + 1} de ${scenes.length}`;
+    if (stage.hasAttribute('data-ready')) fitSlide();
     if (focus) scene.querySelector('h1').focus({ preventScroll: true });
   }
 
@@ -70,6 +87,17 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
   scenes.forEach((scene) => scene.querySelectorAll('details.scene-reveal').forEach((d) => {
     if (d.open) d.dataset.seen = '';
   }));
+  stage.addEventListener('toggle', (event) => {
+    const block = event.target;
+    if (!block.matches('details.scene-reveal')) return;
+    if (block.open) {
+      block.dataset.seen = '';
+    } else if (!block.name || !block.parentElement.querySelector('details[open]')) {
+      delete block.dataset.seen;
+      delete block.dataset.byKey;
+    }
+  }, true);
+
   function revealNext() {
     const pending = Array.from(scenes[current].querySelectorAll('details.scene-reveal')).find((d) => !('seen' in d.dataset));
     if (!pending) return false;
@@ -175,5 +203,10 @@ import { scenes as allScenes, readPath } from '../lib/story.js';
   readHash();
   stage.dataset.ready = '';
   document.querySelector('[data-presentation-nav]').hidden = false;
+  new ResizeObserver(fitSlide).observe(viewport);
+  new MutationObserver(fitSlide).observe(stage, {
+    subtree: true, childList: true, attributes: true, attributeFilter: ['open', 'data-state', 'data-result'],
+  });
+  document.fonts.ready.then(fitSlide);
   if (location.hash) resetScroll();
 </script>
