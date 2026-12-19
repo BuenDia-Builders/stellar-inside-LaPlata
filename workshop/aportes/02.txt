@@ -1,1 +1,1 @@
-Escribí tu aporte en lugar de esta línea.
+Una trustline ("línea de confianza") es un permiso que tu cuenta da para poder tener un token que no es la moneda nativa de la red. Es un concepto de Stellar y del XRP Ledger, no de todas las blockchains.
