@@ -15,14 +15,14 @@ const tools = [
 <header class="story-heading">
   <p class="kicker"><span>{scene.id}</span> {scene.eyebrow}</p>
   <h1 id={`title-${scene.id}`} tabindex="-1">{scene.title}</h1>
-  <p class="deck">{scene.deck}</p>
+  <p class="deck">{scene.deck}{scene.id === '02' && <> <a href="https://github.com/Lendara-Org">Lendara</a>. <small class="cofounder">con <a href="https://x.com/Anouk_Rimola">Anouk</a></small></>}</p>
 </header>
 
 {scene.id === '02' && (
   <div class="community-layout" aria-label="Quiénes impulsan el encuentro">
-    <div><strong>Elisa</strong><p>Desarrolladora y fundadora de Buen Día Builders.</p></div>
+    <div><strong>Elisa</strong><p>Backend Payments Engineer</p><p>Fundadora de <a href="https://buendiabuilders.com/">Buen Día Builders</a></p><p>Jiujitsera</p></div>
     <span class="community-cross" aria-hidden="true">✳</span>
-    <div><strong>Karu</strong><p>Karen, estudiante de sistemas en la UNLP e integrante del ecosistema Stellar.</p></div>
+    <div><strong>Karu</strong><p>Estudiante de Sistemas en la UNLP</p><p>Integrante del ecosistema Stellar</p><p>Pilatera</p></div>
   </div>
 )}
 
