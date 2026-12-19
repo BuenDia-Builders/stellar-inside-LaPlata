@@ -1,1 +1,1 @@
-Escribí tu aporte en lugar de esta línea.
+Stellar es la red y el registro compartido que varias aplicaciones pueden consultar para mover valor. XLM es el activo nativo de esa red y se usa, entre otras cosas, para pagar las comisiones de las transacciones.
