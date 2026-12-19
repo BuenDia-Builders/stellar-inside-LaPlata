@@ -1,0 +1,50 @@
+---
+import { sitePath } from '../lib/urls.js';
+// Guía plegada: no ocupa lugar hasta que alguien la abre. Muestra un paso con su imagen a la vez.
+const { links } = Astro.props;
+const steps = [
+  { title: 'Elegí tu ficha', text: 'Buscá tu ID y abrí el desafío.', image: '/guia/1-ficha.png', alt: 'Lista de desafíos del sitio, cada uno con su ID' },
+  { title: 'Editá tu archivo', text: 'Tocá «Editar en GitHub» y hacé solo lo que pide la ficha.', image: '/guia/2-editar.png', alt: 'Editor de GitHub con el cambio resaltado y el botón para guardarlo' },
+  { title: 'Guardá tu cambio', text: 'Es el commit. Usá el mensaje sugerido.', image: '/guia/3-guardar.png', alt: 'Ventana para guardar el cambio con un mensaje corto' },
+  { title: 'Abrí tu PR', text: 'Incluí el ID y qué cambiaste. Copiá la URL y compartila con Elisa o Karu.', image: '/guia/4-pull-request.png', alt: 'Pantalla para abrir el pull request con el botón de crearlo resaltado' },
+].map((step) => ({ ...step, image: sitePath(step.image) }));
+---
+<details class="pr-guide">
+  <summary><strong>¿Primera vez con GitHub?</strong> <span>Guía en 4 pasos y vocabulario</span></summary>
+  <div class="pr-guide-body">
+    <ol class="pr-steps">
+      {steps.map((step, index) => (
+        <li>
+          <button type="button" class="pr-step" data-image={step.image} data-alt={step.alt} aria-pressed={index === 0 ? 'true' : 'false'}>
+            <strong>{step.title}</strong>{step.text}
+          </button>
+        </li>
+      ))}
+    </ol>
+    <figure class="pr-shot">
+      <a href={steps[0].image} target="_blank" rel="noopener"><img src={steps[0].image} alt={steps[0].alt} width="1920" height="1080" loading="lazy" /></a>
+      <figcaption>Ilustración de referencia: GitHub puede verse un poco distinto. Tocá la imagen para ampliarla.</figcaption>
+    </figure>
+    <p class="pr-tip">Antes de empezar: dejá tu mail en privado en GitHub (Settings → Emails).</p>
+    <dl class="pr-vocab">
+      <div><dt>Fork</dt><dd>Una copia del proyecto en tu cuenta, para cambiar cosas sin tocar el original. Si GitHub la pide, aceptá.</dd></div>
+      <div><dt>Rama</dt><dd>Una versión paralela donde queda tu cambio. GitHub suele crearla por vos.</dd></div>
+      <div><dt>Commit</dt><dd>Guardar tu cambio con un mensaje corto.</dd></div>
+      <div><dt>Pull request</dt><dd>El pedido para que revisen tu cambio y lo sumen al proyecto original.</dd></div>
+    </dl>
+    {links && <p class="pr-links"><a href={links.compare}>Abrir comparación de ramas ↗</a> · <a href={links.pulls}>Ver pull requests ↗</a></p>}
+  </div>
+</details>
+<script>
+  document.querySelectorAll('.pr-guide').forEach((guide) => {
+    const steps = Array.from(guide.querySelectorAll('.pr-step'));
+    const image = guide.querySelector('.pr-shot img');
+    const link = guide.querySelector('.pr-shot a');
+    steps.forEach((step) => step.addEventListener('click', () => {
+      steps.forEach((other) => other.setAttribute('aria-pressed', String(other === step)));
+      image.src = step.dataset.image;
+      image.alt = step.dataset.alt;
+      link.href = step.dataset.image;
+    }));
+  });
+</script>
