@@ -1,1 +1,16 @@
-Escribí tu aporte en lugar de esta línea.
+Caso de uso: una remesa entre hermanas (países, personas y montos ficticios)
+
+Origen y destino:
+Marta vive en Valdor y quiere ayudar a su hermana Inés, que vive en Montaki y necesita dinero en moneda local.
+
+Cómo se manda:
+Marta entrega 100 coronas de Valdor a un proveedor de su país. El proveedor las convierte a una moneda digital disponible en Stellar y la envía a la billetera de Inés.
+
+Cómo se recibe:
+Inés ve el valor en su billetera, pero para pagar en efectivo en Montaki necesita otro paso: un proveedor de su país que acepte esa moneda digital y le entregue pesos montakinos, en su banco o en efectivo.
+
+Rol de los proveedores:
+Uno permite entrar a la red con coronas y el otro salir de ella con pesos montakinos. Stellar mueve el valor entre billeteras, pero el recorrido completo depende también de ellos.
+
+Limitaciones:
+Puede no haber un proveedor disponible en Montaki para esa moneda digital. Además, las 100 coronas que salen no dicen cuánto podrá usar Inés: hay que revisar el tipo de cambio, las comisiones de cada proveedor y la comisión de la red. Los costos y plazos se deben consultar antes de enviar.
