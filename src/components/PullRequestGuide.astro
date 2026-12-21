@@ -9,7 +9,7 @@ const steps = [
   { title: 'Abrí tu PR', text: 'Incluí el ID y qué cambiaste. Copiá la URL y compartila con Elisa o Karu.', image: '/guia/4-pull-request.png', alt: 'Pantalla para abrir el pull request con el botón de crearlo resaltado' },
 ].map((step) => ({ ...step, image: sitePath(step.image) }));
 ---
-<details class="pr-guide">
+<details class="pr-guide" id="guia">
   <summary><strong>¿Primera vez con GitHub?</strong> <span>Guía en 4 pasos y vocabulario</span></summary>
   <div class="pr-guide-body">
     <ol class="pr-steps">
@@ -36,6 +36,9 @@ const steps = [
   </div>
 </details>
 <script>
+  const openGuide = () => { const g = document.getElementById('guia'); if (g) g.open = true; };
+  if (location.hash === '#guia') openGuide();
+  document.querySelectorAll('[data-open-guide]').forEach((a) => a.addEventListener('click', openGuide));
   document.querySelectorAll('.pr-guide').forEach((guide) => {
     const steps = Array.from(guide.querySelectorAll('.pr-step'));
     const image = guide.querySelector('.pr-shot img');

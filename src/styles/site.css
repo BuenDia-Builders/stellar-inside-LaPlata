@@ -80,9 +80,9 @@ h1 em { font-weight: inherit; }
 .intro h1 em { color: var(--rust); }
 .intro-deck { margin-top: 32px; }
 .header-brands, .partners { display: flex; align-items: center; gap: clamp(9px, 1.25vw, 20px); }
-.header-brands { flex-wrap: wrap; }
-.header-brands .partners { gap: 5px; font-size: 15px; }
-.header-brands .partners img { height: clamp(12px, 1.1vw, 16px); }
+.header-brands { flex-wrap: wrap; text-decoration: none; color: inherit; }
+.header-brands .partners { gap: 8px; font-size: 18px; }
+.header-brands .partners img { height: clamp(16px, 1.5vw, 22px); }
 @media (min-width: 701px) and (max-width: 920px) {
   .masthead { gap: 12px; }
   .site-nav { gap: 14px; }
@@ -400,7 +400,12 @@ html[data-projecting] .payment-status { font-size: clamp(14px, 1.5vw, 22px); }
 
 /* Guía plegada de pull request */
 .pr-guide { margin-top: 48px; border: 1px solid var(--line); background: var(--moss); }
-.pr-guide summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 16px 20px; font-size: 17px; }
+.pr-guide summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 16px 20px; font-size: 17px; cursor: pointer; list-style: none; }
+.pr-guide summary::-webkit-details-marker { display: none; }
+.pr-guide summary::after { content: 'Ver guía  +'; margin-left: auto; padding: 5px 12px; border: 1px solid var(--ink, #173c30); border-radius: 999px; font-size: 13px; font-weight: 700; white-space: pre; }
+.pr-guide[open] summary::after { content: 'Cerrar  −'; }
+.pr-guide summary:hover::after { background: var(--paper); }
+.workshop-task { max-width: 54ch; font-size: 19px; line-height: 1.5; }
 .pr-guide summary span { font-size: 14px; color: var(--muted); }
 .pr-guide[open] summary { border-bottom: 1px solid var(--line); }
 .pr-guide-body { display: grid; gap: 24px; padding: 22px 20px 24px; }
@@ -542,3 +547,33 @@ html[data-projecting] .payment-status { font-size: clamp(14px, 1.5vw, 22px); }
   .farewell a { padding-left: 14px; }
   .farewell .partners img { height: clamp(16px, 5vw, 22px); }
 }
+
+.workshop-ways { display: grid; gap: 10px; margin-top: 16px; padding: 0; list-style: none; }
+.workshop-ways li { padding-left: 14px; border-left: 3px solid var(--lime); }
+.workshop-ways strong { display: block; }
+
+.farewell-photo { margin: clamp(22px, 4vh, 40px) auto 0; width: min(100%, 880px); }
+.farewell-photo img { display: block; width: 100%; height: clamp(150px, 26vh, 270px); object-fit: cover; object-position: 50% 42%; border: 1px solid var(--line); }
+.scene-gracias .farewell { margin-top: clamp(22px, 4vh, 44px); }
+.opportunity-local { position: relative; overflow: hidden; min-height: 230px; display: flex; align-items: flex-end; padding: 0; border: 0; color: var(--paper); background: var(--dark); }
+.opportunity-local .local-photos { position: absolute; inset: 0; }
+.opportunity-local .local-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+.opportunity-local .local-photos img.on { opacity: 1; }
+.opportunity-local::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(20 47 38 / .92) 0%, rgb(20 47 38 / .7) 45%, rgb(20 47 38 / .12) 100%); }
+.opportunity-local .local-text { position: relative; z-index: 2; padding: 24px 26px; max-width: 46ch; }
+.opportunity-local h3 { font-size: clamp(24px, 2.6vw, 32px); }
+.opportunity-local .button { background: var(--lime); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .opportunity-local .local-photos img { transition: none; } }
+.workshop-idea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 36px; align-items: start; }
+.workshop-idea p + p { margin-top: 12px; }
+.workshop-idea img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
+@media (max-width: 760px) { .workshop-idea { grid-template-columns: 1fr; } .opportunity-local .local-text { padding: 20px; } }
+
+.hero-photo { float: right; width: min(36%, 400px); aspect-ratio: 4 / 3; height: auto; margin: 0 0 24px 40px; object-fit: cover; border: 1px solid var(--line); }
+.opportunities-intro, .workshop { overflow: auto; }
+.workshop > .hero-photo ~ * { clear: none; }
+.scene-formas-de-participar { position: relative; }
+.scene-photo { position: absolute; top: 0; right: 0; width: min(30%, 340px); margin: 0; }
+.scene-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
+@media (max-width: 1000px) { .scene-photo { display: none; } }
+@media (max-width: 700px) { .hero-photo { display: none; } }

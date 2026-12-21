@@ -25,7 +25,7 @@ test('25 desafíos independientes con plantilla inicial', () => {
   const githubFixture = { repository: 'fixture/stellar-draft', branch: 'main' };
   for (const entry of catalog) {
     assert(entry.minutes >= 5 && entry.minutes <= 10 && entry.difficulty && entry.objective);
-    assert(entry.steps.length >= 2 && entry.example && entry.acceptance && entry.commit);
+    assert(typeof entry.task === 'string' && entry.task.length > 40 && entry.example && entry.acceptance && entry.commit);
     assert(existsSync(join(source, entry.file)));
     assert.equal(linksFor(entry.file, githubFixture).edit, `https://github.com/fixture/stellar-draft/edit/main/${entry.file}`);
     assert.equal(linksFor(entry.file, githubFixture).browse, `https://github.com/fixture/stellar-draft/blob/main/${entry.file}`);

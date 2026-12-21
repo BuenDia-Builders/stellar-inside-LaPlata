@@ -13,7 +13,7 @@ export const scenes = [
     id: '02', slug: 'quienes-somos', short: 'Comunidad', title: '¿Quiénes somos?',
     eyebrow: 'La comunidad', deck: 'Somos las fundadoras de',
     paragraphs: [
-      'Buen Día Builders impulsa este encuentro de la comunidad Stellar en La Plata. Podés acercarte desde desarrollo, diseño, documentación, producto o investigación, tengas un proyecto en marcha o estés empezando a explorar.',
+      'Este es un espacio abierto de la comunidad Stellar en La Plata. Podés acercarte desde cualquier disciplina, como salud, derecho, ciencias, educación, arte o tecnología, tengas un proyecto en marcha o estés empezando a explorar.',
     ],
     link: ['/oportunidades/', 'Encontrar un punto de entrada'],
   },

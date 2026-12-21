@@ -9,7 +9,7 @@ export function getStaticPaths() {
   return contributions.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
-const { id, title, category, minutes, difficulty, scene, objective, useful, steps, example, acceptance, source, file, commit, links, starter, reference } = entry;
+const { id, title, category, minutes, difficulty, scene, objective, useful, task, example, acceptance, source, file, commit, links, starter, reference } = entry;
 ---
 <Base title={title} mode="contributions">
   <section class="directory frame workshop">
@@ -19,9 +19,9 @@ const { id, title, category, minutes, difficulty, scene, objective, useful, step
     <p class="deck">{objective}</p>
     <div class="workshop-detail">
       <div>
-        <h2>Qué hacer</h2>
-        <ol>{steps.map((step) => <li>{step}</li>)}</ol>
-        <div class="workshop-note"><h3>Para orientarte</h3><p>{example}</p></div>
+        <h2>Tu consigna</h2>
+        <p class="workshop-task">{task}</p>
+        <div class="workshop-note"><h3>Una pista</h3><p>{example}</p></div>
         <div class="workshop-note"><h3>Cómo verificar tu aporte</h3><p>{acceptance}</p></div>
         <div class="workshop-note"><h3>Por qué sirve</h3><p>{useful}</p></div>
         <p class="workshop-quiet"><a href={sitePath(`/leer/${scene}/`)}>Abrir escena relacionada</a>{source && <a href={source}>Consultar fuente oficial ↗</a>}</p>
@@ -31,7 +31,7 @@ const { id, title, category, minutes, difficulty, scene, objective, useful, step
         <p class="workshop-file"><code>{file}</code></p>
         {links ? <div class="workshop-actions"><a class="button button-ink" href={links.edit}>Editar en GitHub ↗</a></div> :
           <p>El enlace de edición estará disponible cuando se confirme el repositorio de GitHub. Podés revisar el archivo inicial aquí.</p>}
-        <p class="workshop-quiet">{links && <a href={links.browse}>Ver archivo ↗</a>}<a href={`data:text/plain;charset=utf-8,${encodeURIComponent(starter)}`} download={file.split('/').pop()}>Descargar archivo inicial</a></p>
+        <p class="workshop-quiet"><a href="#guia" data-open-guide>¿Primera vez? Mirá la guía</a>{links && <a href={links.browse}>Ver archivo ↗</a>}<a href={`data:text/plain;charset=utf-8,${encodeURIComponent(starter)}`} download={file.split('/').pop()}>Descargar archivo inicial</a></p>
         <details class="workshop-fold"><summary>Ver archivo inicial</summary><pre class="workshop-code"><code>{starter}</code></pre></details>
         {reference && <details class="workshop-fold"><summary>Consultar el modelo de referencia</summary><pre class="workshop-code"><code>{reference}</code></pre></details>}
         <div class="workshop-commit"><h3>Mensaje de commit sugerido</h3><code>{commit}</code></div>

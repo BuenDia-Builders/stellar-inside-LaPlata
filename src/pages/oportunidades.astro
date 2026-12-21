@@ -4,10 +4,14 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { routes, verifiedOn } from '../lib/opportunities.js';
 import { edition } from '../lib/edition.js';
+import { linksFor } from '../../workshop/github.mjs';
+
+const issues = (linksFor('workshop/aportes/01.txt')?.pulls ?? '#').replace('/pulls', '/issues/new');
 ---
 <Base title="Tu próximo movimiento" mode="opportunities">
   <div class="directory frame opportunities">
     <header class="opportunities-intro">
+      <img class="hero-photo" src={sitePath('/fotos/encuentro-sala.jpg')} alt="Participantes del primer encuentro en La Plata, desde la mesa" width="1600" height="1200"/>
       <h1>Tu próximo <em>movimiento.</em></h1>
       <p class="deck">Elegí lo que querés hacer con Stellar y llevate un primer paso concreto.</p>
       <nav aria-label="Recorridos de oportunidades">
@@ -45,9 +49,14 @@ import { edition } from '../lib/edition.js';
           </div>
           {route.id === 'conectar' && (
             <aside class="opportunity-local">
-              <h3>Volver a encontrarnos en {edition.city}</h3>
-              <p>{edition.organizer} impulsa el encuentro. Podés guardar tu primer aporte y retomarlo en el próximo encuentro local.</p>
-              {edition.communityUrl ? <a href={edition.communityUrl}>Abrir el canal local</a> : <p>Canal local pendiente de confirmación.</p>}
+              <div class="local-photos" aria-hidden="true">
+                {['mesa', 'taller', 'sala', 'notebook', 'pago'].map((name, index) => <img src={sitePath(`/fotos/encuentro-${name}.jpg`)} alt="" class={index === 0 ? 'on' : ''} loading={index === 0 ? 'eager' : 'lazy'} width="1600" height="1200"/>)}
+              </div>
+              <div class="local-text">
+                <h3>Volver a encontrarnos en {edition.city}</h3>
+                <p>Todo empezó con un primer encuentro el {edition.shortDate}. Si querés sumarte o proponer otro, escribinos {edition.contactUrl ? 'por LinkedIn' : 'en GitHub'}.</p>
+                <a class="button" href={edition.contactUrl ?? issues}>Proponer un encuentro <span aria-hidden="true">↗</span></a>
+              </div>
             </aside>
           )}
         </div>
@@ -55,3 +64,14 @@ import { edition } from '../lib/edition.js';
     ))}
   </div>
 </Base>
+<script>
+  const photos = Array.from(document.querySelectorAll('.local-photos img'));
+  if (photos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let current = 0;
+    setInterval(() => {
+      photos[current].classList.remove('on');
+      current = (current + 1) % photos.length;
+      photos[current].classList.add('on');
+    }, 4500);
+  }
+</script>
