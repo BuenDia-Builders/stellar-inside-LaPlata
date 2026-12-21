@@ -80,9 +80,9 @@ h1 em { font-weight: inherit; }
 .intro h1 em { color: var(--rust); }
 .intro-deck { margin-top: 32px; }
 .header-brands, .partners { display: flex; align-items: center; gap: clamp(9px, 1.25vw, 20px); }
-.header-brands { flex-wrap: wrap; }
-.header-brands .partners { gap: 5px; font-size: 15px; }
-.header-brands .partners img { height: clamp(12px, 1.1vw, 16px); }
+.header-brands { flex-wrap: wrap; text-decoration: none; color: inherit; }
+.header-brands .partners { gap: 8px; font-size: 18px; }
+.header-brands .partners img { height: clamp(16px, 1.5vw, 22px); }
 @media (min-width: 701px) and (max-width: 920px) {
   .masthead { gap: 12px; }
   .site-nav { gap: 14px; }
@@ -400,7 +400,12 @@ html[data-projecting] .payment-status { font-size: clamp(14px, 1.5vw, 22px); }
 
 /* Guía plegada de pull request */
 .pr-guide { margin-top: 48px; border: 1px solid var(--line); background: var(--moss); }
-.pr-guide summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 16px 20px; font-size: 17px; }
+.pr-guide summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 16px 20px; font-size: 17px; cursor: pointer; list-style: none; }
+.pr-guide summary::-webkit-details-marker { display: none; }
+.pr-guide summary::after { content: 'Ver guía  +'; margin-left: auto; padding: 5px 12px; border: 1px solid var(--ink, #173c30); border-radius: 999px; font-size: 13px; font-weight: 700; white-space: pre; }
+.pr-guide[open] summary::after { content: 'Cerrar  −'; }
+.pr-guide summary:hover::after { background: var(--paper); }
+.workshop-task { max-width: 54ch; font-size: 19px; line-height: 1.5; }
 .pr-guide summary span { font-size: 14px; color: var(--muted); }
 .pr-guide[open] summary { border-bottom: 1px solid var(--line); }
 .pr-guide-body { display: grid; gap: 24px; padding: 22px 20px 24px; }
@@ -542,3 +547,7 @@ html[data-projecting] .payment-status { font-size: clamp(14px, 1.5vw, 22px); }
   .farewell a { padding-left: 14px; }
   .farewell .partners img { height: clamp(16px, 5vw, 22px); }
 }
+
+.workshop-ways { display: grid; gap: 10px; margin-top: 16px; padding: 0; list-style: none; }
+.workshop-ways li { padding-left: 14px; border-left: 3px solid var(--lime); }
+.workshop-ways strong { display: block; }

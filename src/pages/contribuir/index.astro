@@ -7,9 +7,14 @@ import PullRequestGuide from '../../components/PullRequestGuide.astro';
 <Base title="Contribuir" mode="contributions">
   <section class="directory frame workshop">
     <h1>Hoy <em>empezamos.</em></h1>
-    <p class="deck">Elegí un desafío de 5 a 10 minutos y dejá un aporte que otra persona pueda usar.</p>
+    <p class="deck">Sumá tu aporte a Stellar Inside: elegí un desafío o proponé una mejora propia. Sirve estés o no en el encuentro.</p>
     <div class="workshop-overview">
-      <p>Si estás en el encuentro, buscá el ID que te asignaron. Cada desafío tiene un archivo propio y se puede hacer con un navegador y una cuenta de GitHub.</p>
+      <p>Podés hacer uno o varios aportes: cada uno es un pull request. Hacerlos lleva entre 5 y 10 minutos, con un navegador y una cuenta de GitHub.</p>
+      <ul class="workshop-ways">
+        <li><strong>Si estuviste en el encuentro</strong> Buscá el ID que te asignaron.</li>
+        <li><strong>Si llegás por tu cuenta</strong> Elegí cualquier desafío de la lista.</li>
+        <li><strong>Si ves algo para mejorar</strong> Proponé un cambio en Lectura, Oportunidades o donde sientas que falta claridad. No hace falta que sea uno de los desafíos.</li>
+      </ul>
     </div>
     <PullRequestGuide links={contributions[0].links}/>
     <div class="workshop-filter" hidden>
@@ -25,8 +30,10 @@ import PullRequestGuide from '../../components/PullRequestGuide.astro';
       ))}
     </ol>
     <div class="workshop-continuity">
-      <h2>Después del encuentro</h2>
-      <p>Podés volver a explorar los ejemplos revisados, proponer otra mejora o buscar proyectos y recursos de Stellar.</p>
+      <h2>¿Tenés otra idea?</h2>
+      <p>Si algo se puede explicar mejor o falta en la página, abrí un pull request con tu cambio o una <a href={contributions[0].links.pulls.replace('/pulls', '/issues')}>issue</a> con tu propuesta. Podés elegir el desafío de otra persona, hacer más de un aporte o mejorar cualquier parte del sitio.</p>
+      <p>Si tu cambio no es una ficha del catálogo, el chequeo automático «formato» puede marcarlo con error. Es esperable: lo revisamos a mano.</p>
+      <p>Para seguir explorando, podés volver a los ejemplos revisados o buscar proyectos y recursos de Stellar.</p>
       <p class="workshop-continuity-link"><a href={sitePath('/oportunidades/')}>Explorar oportunidades y recursos ↗</a></p>
     </div>
   </section>
