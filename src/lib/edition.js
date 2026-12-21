@@ -6,4 +6,6 @@ export const edition = {
   organizer: 'Buen Día Builders',
   presenters: 'Elisa y Karu',
   communityUrl: null,
+  // Perfil de LinkedIn para que escriban quienes quieran sumarse o proponer otro encuentro.
+  contactUrl: 'https://www.linkedin.com/in/karen-giannetto/',
 };

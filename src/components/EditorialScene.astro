@@ -20,7 +20,7 @@ const tools = [
 </header>
 
 {scene.id === '02' && (
-  <div class="community-layout" aria-label="Quiénes impulsan el encuentro">
+  <div class="community-layout" aria-label="Quiénes somos">
     <div><strong>Elisa</strong><p>Backend Payments Engineer</p><p>Fundadora de <a href="https://buendiabuilders.com/">Buen Día Builders</a></p><p>Jiujitsera</p></div>
     <span class="community-cross" aria-hidden="true">✳</span>
     <div><strong>Karu</strong><p>Estudiante de Sistemas en la UNLP</p><p>Integrante del ecosistema Stellar</p><p>Pilatera</p></div>
@@ -92,6 +92,10 @@ const tools = [
 )}
 
 {scene.id === '10' && (
+  <figure class="scene-photo" aria-hidden="true"><img src={sitePath('/fotos/encuentro-mesa.jpg')} alt="" width="1600" height="1200" loading="lazy"/></figure>
+)}
+
+{scene.id === '10' && (
   <div class="participation">
     <ol>{paths.map(({ label }) => <li>{label}</li>)}</ol>
     <details class="scene-reveal">
@@ -138,6 +142,9 @@ const tools = [
 )}
 
 {scene.id === '13' && (
+  <figure class="farewell-photo">
+    <img src={sitePath('/fotos/encuentro-grupo.jpg')} alt="Foto grupal de las personas que participaron del primer encuentro, frente a la pantalla final" width="1600" height="1200" loading="lazy"/>
+  </figure>
   <div class="farewell">
     <PartnerLogos />
     <a href="https://buendiabuilders.com/"><img src={sitePath('/buen-dia-builders.png')} alt="Buen Día Builders" height="120"/></a>
