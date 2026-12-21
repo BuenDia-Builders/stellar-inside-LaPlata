@@ -1,1 +1,112 @@
-Escribí tu aporte en lugar de esta línea.
+Escribí tu aporte en lugar de esta l# ¿Qué es un Anchor en Stellar?
+
+## Introducción
+
+Un **Anchor** es un servicio que conecta el sistema financiero tradicional con la red blockchain de Stellar. Funciona como un puente entre el dinero tradicional (*fiat*), como pesos argentinos o dólares, y los activos digitales que existen en la blockchain, como USDC.
+
+Los anchors permiten que los usuarios puedan ingresar dinero del mundo tradicional a Stellar (*on-ramp*) y retirar activos digitales de Stellar hacia el sistema financiero tradicional (*off-ramp*).
+
+En otras palabras, un anchor hace posible que una persona pueda convertir dinero de su cuenta bancaria en activos digitales, o viceversa, utilizando un intermediario que conecta ambos sistemas.
+
+## ¿Cómo funciona un Anchor?
+
+Un anchor generalmente es operado por una institución financiera, una fintech o una empresa de servicios de pago que tiene acceso a los sistemas financieros tradicionales.
+
+Sus principales responsabilidades incluyen:
+
+- **Depósitos (On-ramp):** Recibir dinero tradicional, por ejemplo, mediante una transferencia bancaria, y enviar el equivalente en activos digitales a la cuenta Stellar del usuario.
+- **Retiros (Off-ramp):** Recibir activos digitales desde una cuenta Stellar y entregar el equivalente en moneda tradicional mediante una transferencia bancaria u otro medio de pago.
+- **Conversión de activos:** Gestionar el intercambio entre monedas tradicionales y activos digitales, informando los tipos de cambio y las comisiones aplicables.
+- **Verificación de identidad:** Gestionar los procesos de KYC (Know Your Customer) y AML (Anti-Money Laundering), cuando corresponda.
+
+## Ejemplo práctico: Convertir pesos argentinos en USDC
+
+Imaginemos que María tiene $100.000 ARS en su cuenta bancaria y quiere utilizar USDC dentro de la red Stellar.
+
+Para hacerlo, utiliza una aplicación de wallet que está integrada con un anchor ficticio llamado **Argentina Digital Anchor**.
+
+El proceso sería el siguiente:
+
+1. María ingresa a su wallet y selecciona la opción de comprar USDC.
+2. La wallet se comunica con el anchor para consultar las condiciones de la operación, incluyendo el tipo de cambio y las comisiones.
+3. El anchor solicita la información necesaria para verificar la identidad de María (KYC), si corresponde.
+4. María realiza una transferencia bancaria de $100.000 ARS a la cuenta bancaria indicada por el anchor.
+5. El anchor verifica la recepción de los fondos y procesa la conversión.
+6. Una vez procesada la operación, el anchor envía el equivalente en USDC a la dirección de Stellar de María.
+
+**Resultado:** María pasa de tener pesos argentinos en su cuenta bancaria a disponer de USDC en su wallet de Stellar.
+
+### Representación del flujo
+
+```text
+       SISTEMA FINANCIERO TRADICIONAL
+       
+              Cuenta bancaria
+               María (ARS)
+                   |
+                   |
+             $100.000 ARS
+                   |
+                   v
+       +-------------------------+
+       |                         |
+       |    ARGENTINA DIGITAL    |
+       |        ANCHOR           |
+       |                         |
+       |  - Recibe los fondos    |
+       |  - Verifica la operación|
+       |  - Gestiona conversión  |
+       |  - Procesa el depósito  |
+       |                         |
+       +-------------------------+
+                   |
+                   |
+                USDC
+                   |
+                   v
+       +-------------------------+
+       |                         |
+       |      STELLAR NETWORK    |
+       |                         |
+       |       Wallet María      |
+       |                         |
+       |      Saldo en USDC      |
+       |                         |
+       +-------------------------+
+```
+
+Este ejemplo representa un depósito (*on-ramp*). El proceso inverso también es posible: María podría enviar sus USDC al anchor y solicitar recibir pesos argentinos en su cuenta bancaria. Esto se conoce como retiro (*off-ramp*).
+
+## ¿Qué relación tiene con Stellar Anchor Platform?
+
+[Stellar Anchor Platform](https://developers.stellar.org/docs/platforms/anchor-platform) es una solución de software desarrollada por la Stellar Development Foundation (SDF) que facilita la creación y administración de servicios de anchors.
+
+Proporciona APIs estandarizadas para que las wallets, exchanges y otras aplicaciones puedan comunicarse con los anchors.
+
+Entre los estándares que implementa se encuentran:
+
+- **SEP-6:** Depósitos y retiros mediante APIs programáticas.
+- **SEP-10:** Autenticación de usuarios mediante Stellar.
+- **SEP-12:** Gestión de información y verificación de clientes (KYC).
+- **SEP-24:** Depósitos y retiros mediante flujos interactivos.
+- **SEP-31:** Procesamiento de pagos transfronterizos.
+- **SEP-38:** Cotizaciones y tipos de cambio entre activos.
+
+Estos estándares permiten que diferentes aplicaciones y servicios puedan integrarse con los anchors utilizando interfaces comunes.
+
+## Conclusión
+
+Un anchor es una pieza fundamental del ecosistema Stellar porque conecta el dinero del mundo real con los activos digitales de la blockchain.
+
+Sin estos intermediarios, un usuario que solamente dispone de dinero en una cuenta bancaria necesitaría encontrar otra manera de acceder al ecosistema blockchain.
+
+Los anchors simplifican ese recorrido al proporcionar una conexión con los sistemas financieros tradicionales y gestionar las operaciones necesarias para convertir dinero fiat en activos digitales, y viceversa.
+
+Es importante destacar que la disponibilidad de estos servicios, los tiempos de procesamiento, las comisiones y las condiciones de conversión dependen de cada anchor y de los sistemas financieros con los que opera.
+
+## Referencias
+
+- [Stellar Documentation - Anchors](https://developers.stellar.org/docs/learn/fundamentals/anchors)
+- [Stellar Documentation - Anchor Platform](https://developers.stellar.org/docs/platforms/anchor-platform)
+- [Stellar Anchor Platform - GitHub Repository](https://github.com/stellar/anchor-platform)
+- [SEP-24 - Hosted Deposit and Withdrawal](https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0024.md)ínea.
