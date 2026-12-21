@@ -1,1 +1,13 @@
-Escribí tu aporte en lugar de esta línea.
+Escena: ¿Qué cambia al cobrar con Stellar?
+
+Explicación original:
+"El servicio que cambia la moneda y envía los pesos al banco define el tipo de cambio, la comisión y el plazo."
+
+Idea original:
+Que el pago llegue por Stellar no significa que ya tengas pesos en el banco. Ese segundo paso depende de otro servicio, con sus propias condiciones.
+
+Redacción propuesta:
+"Cobrar por Stellar y tener pesos en el banco son dos pasos distintos. Primero, el pago llega a tu billetera y la red cobra una pequeña comisión por procesarlo. Después, si querés pesos, un servicio aparte cambia la moneda y los envía a tu banco. Ese servicio define a qué tipo de cambio lo hace, cuánto cobra y cuánto tarda."
+
+Ejemplo:
+Lucía, diseñadora de La Plata, le cobra un trabajo a una clienta del exterior. A los pocos segundos ve el pago en su billetera, pero necesita pesos para pagar el alquiler. Todavía no los tiene en el banco: antes de convertirlos, le conviene revisar el tipo de cambio, la comisión y el plazo del servicio que va a usar.
