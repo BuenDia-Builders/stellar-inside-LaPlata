@@ -1,6 +1,6 @@
 {
-  "titulo": "",
-  "descripcion": "",
-  "accion": "",
-  "url": ""
+  "titulo": "Introducción a Soroban: primeros pasos con contratos inteligentes en Stellar",
+  "descripcion": "Conocé Soroban, la plataforma de contratos inteligentes de Stellar. Aprendé qué es, cómo funciona dentro de la red y cuáles son sus principales componentes antes de comenzar a desarrollar.",
+  "accion": "1. ¿Qué es Soroban? Leé la introducción a los contratos inteligentes de Stellar e identificá qué es Soroban y cuál es su función dentro de la red. 2. ¿Cómo se desarrollan los contratos inteligentes? Explorá los conceptos fundamentales de Rust, Soroban SDK y el entorno de ejecución (Soroban Host). 3. ¿Cómo funciona un contrato en la práctica? Familiarizate con conceptos como almacenamiento de datos, autorización, funciones e interacciones entre contratos. Podés completar todo el recorrido mediante la lectura, sin instalar herramientas ni realizar despliegues.",
+  "url": "https://developers.stellar.org/docs/build/smart-contracts/overview"
 }
