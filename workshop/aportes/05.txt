@@ -1,1 +1,11 @@
-Escribí tu aporte en lugar de esta línea.
+Una biblioteca de barrio quiere comprar un proyector entre veinte vecinos. Acuerdan una regla: si juntan el total antes del viernes, el dinero va a la tienda. Si no llegan, cada persona recupera lo que puso.
+
+Con pagos directos, cada vecino le enviaría su parte a quien organiza. Ese pago mueve el dinero de una cuenta a otra y ahí termina. No sabe cuánto falta para la meta ni devuelve nada si no se alcanza. Habría que confiar en que esa persona lleve bien la cuenta y haga las devoluciones.
+
+Un contrato en Soroban puede guardar los aportes y aplicar la regla. Cuando alguien le pide liberar el dinero, comprueba dos cosas: cuánto se juntó y si el plazo venció. Según el resultado, permite pagarle a la tienda o que cada vecino retire su parte.
+
+El contrato tiene un límite: no puede saber si la tienda entregó el proyector. Eso lo tiene que confirmar alguien fuera de la red.
+
+Si la biblioteca ya tuviera el dinero y solo quisiera pagarle a la tienda, bastaría un pago directo.
+
+Fuente: https://developers.stellar.org/docs/build/smart-contracts/overview
