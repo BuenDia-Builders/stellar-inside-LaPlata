@@ -1,0 +1,1 @@
+Stellar es una red pública y descentralizada que muchas aplicaciones comparten para registrar y mover activos; no es una empresa. XLM es el activo nativo de esa red: se usa, por ejemplo, para pagar las pequeñas comisiones de cada transacción y cubrir el saldo mínimo de las cuentas.

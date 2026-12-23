@@ -34,6 +34,10 @@ En el taller podés escribir una explicación, proponer un ejemplo o probar cóm
 
 ¿Es tu primera vez en GitHub? Abrí **¿Primera vez con GitHub?** en la ficha para seguir los pasos con imágenes. También podés leer la [guía del primer aporte](docs/PRIMERA-CONTRIBUCION.md) y las [pautas de contribución](CONTRIBUTING.md).
 
+## Participantes del taller
+
+Conocé [quiénes contribuyeron y qué aportó cada persona](docs/participantes/README.md). Cada entrega conserva su autoría y el enlace al PR original.
+
 ## Después del encuentro
 
 En [Oportunidades](https://buendia-builders.github.io/stellar-inside-LaPlata/oportunidades/) hay cinco recorridos para seguir explorando Stellar. Elegí uno según lo que te haya dado curiosidad durante la charla.

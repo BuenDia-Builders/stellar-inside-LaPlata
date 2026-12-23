@@ -1,0 +1,10 @@
+{
+  "pregunta": "¿En qué se diferencia Stellar de otras blockchains en soluciones de pagos?",
+  "opciones": [
+    "Solo permite enviar su criptomoneda nativa y exige intermediarios bancarios tradicionales",
+    "Está diseñada para pagos globales rápidos y económicos, con anclas (on/off-ramps fiat) y conversión automática entre monedas",
+    "Requiere esperar varios minutos por confirmación y cobra comisiones altas en cada envío"
+  ],
+  "correcta": 1,
+  "feedback": "Stellar nació específicamente para pagos globales: liquida en pocos segundos con comisiones mínimas, integra anclas para conectar monedas locales y permite enviar una divisa para que el destinatario reciba otra automáticamente en la misma operación."
+}

@@ -1,0 +1,10 @@
+Una operación es una acción individual dentro de la red Stellar, por ejemplo
+enviar 10 DEMO de la cuenta A a la cuenta B.
+
+Una transacción es el conjunto que agrupa una o más operaciones y las envía
+juntas como una sola unidad.
+
+La diferencia principal es que la operación describe la acción concreta,
+mientras que la transacción es el paquete que contiene una o varias
+operaciones y las lleva a la red junto con las demás reglas necesarias
+para procesarlas.

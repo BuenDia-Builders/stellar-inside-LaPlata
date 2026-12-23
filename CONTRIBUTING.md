@@ -11,6 +11,10 @@ Explicá con tus palabras, citá las fuentes oficiales y usá datos ficticios. P
 
 Antes de tu primer commit público, revisá **Settings → Emails** en GitHub. Si preferís mantener privado tu correo, activá **Keep my email addresses private** antes de editar. La opción aplica a commits nuevos hechos desde GitHub. [Privacidad del correo en commits](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
 
+## Registro de participación
+
+Las mantenedoras registran cada entrega en [Participantes](docs/participantes/README.md), incluso si necesita ajustes o comparte desafío con otra. Guardá una copia sin editar en `docs/participantes/USUARIO/PR-NÚMERO/` y anotá en el README de la persona la fecha de apertura, el PR y el commit completo enlazado. Sumá el PR al índice general. Si hay una nueva versión, conservala en una subcarpeta con su SHA y agregá otra fila sin reemplazar la anterior.
+
 ## Incorporación de aportes revisados
 
 El workflow comprueba el diff y el formato con código de la rama base y permisos de lectura. La comprobación de sintaxis de JavaScript no lo ejecuta. El build usa las plantillas iniciales y resultados materializados por una mantenedora. Los archivos de trabajo de los PRs no se cargan como módulos del sitio.

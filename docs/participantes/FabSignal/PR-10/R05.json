@@ -1,0 +1,10 @@
+{
+  "pregunta": "Tu equipo está evaluando cómo cobrarle a clientes del exterior. El proveedor actual deposita pesos en el banco y, en una prueba con Stellar, el pago llegó a la billetera en segundos. Si quieren quedarse con la opción que les deje más pesos sin demorar el cobro, ¿qué dato les falta para decidir?",
+  "opciones": [
+    "Cuánto cobra la red Stellar por procesar el pago.",
+    "Cuántos pesos quedarían disponibles en el banco y en cuánto tiempo con cada opción, para un mismo pago.",
+    "Cuánto tarda el cliente en enviar el pago desde su billetera."
+  ],
+  "correcta": 1,
+  "feedback": " La prueba midió cuánto tardó el pago en llegar a la billetera. Para elegir cómo cobrar, compará cuántos pesos llegan al banco y cuándo podés usarlos, teniendo en cuenta el tipo de cambio, las comisiones y el plazo de retiro."
+}

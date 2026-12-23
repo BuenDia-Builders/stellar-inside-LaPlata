@@ -1,0 +1,34 @@
+Un Anchor es una entidad autorizada que emite y respalda activos
+reales sobre redes blockchain como Stellar, por ejemplo USDC (dólares),
+EURt (euros) o MLN (Melon).
+
+> Rampa de entrada (on-ramp)
+Una persona con saldo en el banco quiere usar un activo digital.
+Se registra en el Anchor, transfiere su moneda desde una
+cuenta bancaria y el Anchor emite la cantidad equivalente de
+USDC hacia su cuenta de Stellar. A partir de ahí el saldo deja
+de vivir en la banca y pasa a una cuenta de red.
+
+> Rampa de salida (off-ramp)
+El recorrido inverso: se quema USDC, se liquida el equivalente
+y se abona a una cuenta bancaria o a la wallet de un tercero.
+
+> Cómo se verifica el aporte
+- El Anchor publica reservas y auditorías que respaldan lo emitido.
+- Sus términos y condiciones definen comisiones, límites y
+  jurisdicción.
+- La conexión real con el sistema financiero ocurre fuera de la
+  red: es una transferencia bancaria tradicional. La red solo
+  registra el movimiento del activo.
+
+> Por qué sirve
+Hace visible al intermediario que casi nadie ve. Un pago
+"internacional inmediato" en Stellar casi siempre empieza y
+termina en un banco a través de un Anchor: ese es el punto donde
+se cumple la ley, se genera la custodia de las reservas y se
+cobran las comisiones.
+
+Ejemplo: Stripe emite USDC en Stellar. Un usuario puede
+enviar dólares digitales con costo bajo mediante la red, pero
+el USDC sigue respaldado por reservas que Stripe mantiene fuera
+de ella.

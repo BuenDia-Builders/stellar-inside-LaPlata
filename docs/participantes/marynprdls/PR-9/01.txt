@@ -1,0 +1,6 @@
+Diferencias entre XLM y Stellar: 
+XLM y Stellar no son lo mismo. Stellar es la red tecnológica, mientras que XLM es su criptomoneda nativa.
+La diferencia fundamental es que Stellar proporciona la infraestructura para transferir e intercambiar activos digitales, mientras que XLM permite pagar las comisiones y cumplir los requisitos de funcionamiento de esa red.
+
+Stellar: Es una red Blockchain descentralizada, diseñada para facilitar transferencias de dinero y activos digitales de forma rápida, segura y con costes bajos.
+XLM, también llamado lumen, es la criptomoneda nativa de la red Stellar.

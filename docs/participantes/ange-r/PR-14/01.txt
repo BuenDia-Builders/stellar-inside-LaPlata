@@ -1,0 +1,2 @@
+Stellar es la red blockchain, es pública y abierta.
+XLM es la moneda nativa de Stellr, para pago de fee.

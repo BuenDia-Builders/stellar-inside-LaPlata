@@ -1,0 +1,11 @@
+Escribí tu aporte en lugar de esta línea.
+La trustline es una autorización que la cuenta receptora hace sobre sí misma
+para mantener un activo emitido: la cuenta abre la línea hacia el emisor,
+con un límite asignado.
+
+Para mantener el activo del ejemplo, la cuenta receptora necesita tener una
+trustline abierta hacia el emisor del activo (con un límite mayor al monto
+a recibir).
+
+Si esa relación cuenta - activo no existe, la operación falla y el activo
+no puede recibirse.
